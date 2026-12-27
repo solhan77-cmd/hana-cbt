@@ -117,6 +117,11 @@ table.grid input,table.grid select{width:100%;border:1px solid transparent;borde
 .flow-diff{margin-bottom:10px}
 #stats-table td.n{white-space:nowrap}
 .warn-pick{margin-top:12px;border-top:1px solid var(--line)}.warn-pick .check{display:flex;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line)}.warn-pick small{margin-left:auto;color:var(--ink3)}.warn-pick small.bad{color:var(--bad)}
+.head-btns{display:flex;flex:none}.guide-mini{color:var(--blue);vertical-align:middle}.guide-btn{color:var(--blue)}
+#guide{position:fixed;inset:0;z-index:300}#guide-spot{position:absolute;border-radius:8px;box-shadow:0 0 0 9999px rgba(16,26,44,.58);outline:2px solid #fff;transition:left .15s,top .15s,width .15s,height .15s}
+#guide-bubble{position:absolute;width:min(330px,calc(100vw - 20px));background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.28)}#guide-bubble .tail{position:absolute;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg)}#guide-bubble .tail[hidden]{display:none}.tail.up{top:-6px}.tail.down{bottom:-6px}
+.guide-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.guide-head b{font-size:15px}#guide-text{margin:4px 0 12px;line-height:1.55;word-break:keep-all}.guide-foot{display:flex;gap:6px;align-items:center}.guide-foot span{margin-right:auto;font-size:13px;color:var(--ink3)}
+@media(prefers-reduced-motion:reduce){#guide-spot{transition:none}}
 /* 모달 */
 .overlay{position:fixed;inset:0;background:rgba(20,30,48,.42);z-index:100;display:grid;place-items:center;padding:20px}.modal{background:#fff;border-radius:8px;width:min(620px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 10px 34px rgba(18,30,52,.2)}.modal.wide{width:min(780px,100%);height:calc(100dvh - 40px);max-height:920px}.modal.small{width:min(500px,100%)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:16px}.modal-body{padding:14px 18px;overflow-y:auto;overscroll-behavior:contain;flex:1}.modal-foot{display:flex;gap:8px;padding:11px 18px;border-top:1px solid var(--line);flex-wrap:wrap;justify-content:flex-end;align-items:center}.ask-msg{white-space:pre-line;margin-bottom:8px}.day-nav{display:flex;align-items:center;gap:4px}
@@ -796,7 +801,7 @@ const ICONS = {
   logo: 'M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10', dash: 'M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z', cal: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
   people: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 3.2a4 4 0 0 1 0 7.6M22 21v-2a5 5 0 0 0-3.5-4.8', off: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9.5 13.5l5 5M14.5 13.5l-5 5', grid: 'M3 4h18v16H3zM3 9.3h18M3 14.6h18M9 4v16M15 4v16',
   warn: 'M12 3 2 20h20zM12 10v4M12 17h.01', stats: 'M4 20V10M10 20V4M16 20v-7M22 20H2', msg: 'M4 4h16v12H9l-5 4z', db: 'M12 8c4.4 0 8-1.1 8-2.5S16.400 3 12 3 4 4.100 4 5.500 7.600 8 12 8M4 5.500v13C4 19.900 7.600 21 12 21s8-1.100 8-2.500v-13M4 12c0 1.400 3.600 2.500 8 2.500s8-1.100 8-2.500', out: 'M12 3v12M7 10l5 5 5-5M4 17v4h16v-4',
-  left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', x: 'M6 6l12 12M18 6 6 18', undo: 'M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3', menu: 'M4 6h16M4 12h16M4 18h16', print: 'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', trash: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6', check: 'M5 12l5 5 9-10',
+  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.5h.01', left: 'M15 5l-7 7 7 7', right: 'M9 5l7 7-7 7', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', x: 'M6 6l12 12M18 6 6 18', undo: 'M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3', menu: 'M4 6h16M4 12h16M4 18h16', print: 'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', trash: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6', check: 'M5 12l5 5 9-10',
 };
 const icon = (n) => new Safe(`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`);
 
@@ -898,6 +903,7 @@ function demoState() {
 /* ============================================================
  * 5. 모달 · 알림 · 이벤트 위임
  * ============================================================ */
+const GUIDE_MODALS = ['day', 'attend', 'swap', 'kakao', 'personal', 'person'];
 const modals = [];           // {id, el, beforeClose, onClose, opener}
 function openModal({ id, title, body, foot = '', size = '', beforeClose = null, onClose = null, role = 'dialog' }) {
   const dup = modals.find((m) => m.id === id);
@@ -905,7 +911,7 @@ function openModal({ id, title, body, foot = '', size = '', beforeClose = null, 
   const el = document.createElement('div');
   el.className = 'overlay'; el.id = id;
   el.innerHTML = out(html`<div class="modal ${size}" role="${role}" aria-modal="true" aria-labelledby="${id}-title" tabindex="-1">
-<header class="modal-head"><h2 id="${id}-title">${title}</h2><button type="button" class="icon-btn" data-act="modal-close" aria-label="닫기">${icon('x')}</button></header>
+<header class="modal-head"><h2 id="${id}-title">${title}</h2><span class="head-btns">${GUIDE_MODALS.includes(id) && guideButton('modal', true)}<button type="button" class="icon-btn" data-act="modal-close" aria-label="닫기">${icon('x')}</button></span></header>
 <div class="modal-body" id="${id}-body">${body}</div><footer class="modal-foot" id="${id}-foot">${foot}</footer></div>`);
   const m = { id, el, beforeClose, onClose, opener: document.activeElement };
   modals.push(m); $('modals').append(el); syncInert();
@@ -1085,7 +1091,7 @@ ${NAV_GROUPS.map(([g, ids]) => html`<div class="nav-group"><span>${g}</span>${id
 <div class="nav-foot"><small>${state.settings.lastBackupAt ? '마지막 백업 ' + todayKST(new Date(state.settings.lastBackupAt)) : '아직 백업한 적이 없어요'}</small><small>이 브라우저에만 저장되며 다른 기기와 동기화되지 않습니다.</small></div>`);
   fill('bottom-nav', html`${['dashboard', 'calendar', 'batch', 'people'].map((id) => html`<button type="button" data-act="go" data-page="${id}" class="${id === ui.page ? 'on' : ''}">${icon(PAGES[id].icon)}<span>${{ dashboard: '대시보드', calendar: '근무표', batch: '일괄 입력', people: '인원' }[id]}</span></button>`)}<button type="button" data-act="nav-toggle">${icon('menu')}<span>전체 메뉴</span></button>`);
   fill('topbar', html`<button type="button" class="icon-btn only-mobile" data-act="nav-toggle" aria-label="메뉴 열기">${icon('menu')}</button><h1>${p.title}</h1>${p.month && monthNav()}
-<div class="top-right"><span class="save-state ${saveError ? 'bad' : ''}">${saveError ? '저장 실패' : state.updatedAt ? '자동 저장됨' : '새 데이터'}</span><button type="button" class="btn" data-act="undo" ${undoStack.length ? '' : new Safe('disabled')} title="${undoStack.length ? undoStack[undoStack.length - 1].label : '되돌릴 작업 없음'}">${icon('undo')}<span class="hide-mobile">실행 취소</span></button></div>`);
+<div class="top-right"><span class="save-state ${saveError ? 'bad' : ''}">${saveError ? '저장 실패' : state.updatedAt ? '자동 저장됨' : '새 데이터'}</span>${guideButton(ui.page)}<button type="button" class="btn" data-act="undo" ${undoStack.length ? '' : new Safe('disabled')} title="${undoStack.length ? undoStack[undoStack.length - 1].label : '되돌릴 작업 없음'}">${icon('undo')}<span class="hide-mobile">실행 취소</span></button></div>`);
   fill('banners', html`${demoMode && html`<div class="banner info"><b>예시 데이터 체험 중</b><span>여기서 바꾼 내용은 실제 데이터에 영향을 주지 않습니다.</span><button type="button" class="btn small" data-act="demo-exit">실제 데이터로 돌아가기</button></div>`}
 ${saveError && html`<div class="banner bad" role="alert"><b>${saveError}.</b><span>창을 닫으면 최근 변경이 사라질 수 있어요. 지금 백업 파일을 받아 두세요.</span><button type="button" class="btn small" data-act="backup-now" data-personal="1">백업 받기</button><button type="button" class="btn small" data-act="retry-save">다시 저장</button></div>`}
 ${bootNotice && html`<div class="banner ${bootNotice.bad ? 'bad' : 'ok'}"><span>${bootNotice.text}</span>${bootNotice.notes && bootNotice.notes.length > 0 && html`<details><summary>확인할 내용 ${bootNotice.notes.length}건</summary><ul>${bootNotice.notes.map((n) => html`<li>${n}</li>`)}</ul></details>`}<button type="button" class="btn small" data-act="notice-dismiss">확인</button></div>`}
@@ -1962,6 +1968,216 @@ function offByMonth() {
 }
 
 /* ============================================================
+ * 화면 가이드 (말풍선). 화면·창마다 [대상, 제목, 설명] 목록을 순서대로 보여 준다.
+ * 대상이 지금 화면에 없으면 그 단계는 건너뛴다. 대상 후보가 여럿이면 || 로 구분하고 앞의 것을 먼저 쓴다.
+ * ============================================================ */
+const GUIDES = {
+  dashboard: [
+    ['.welcome [data-act="bulk-open"]', '먼저 직원부터 등록하세요', '엑셀에서 이름과 구분을 복사해 한 번에 붙여넣을 수 있습니다.'],
+    ['.welcome [data-act="restore-pick"]', '쓰던 데이터가 있다면', '기존 프로그램에서 받은 백업 파일을 여기서 불러오세요.'],
+    ['.welcome [data-act="demo-enter"]', '구경부터 하고 싶다면', '가짜 직원으로 채운 예시를 볼 수 있습니다. 실제 데이터에는 영향이 없습니다.'],
+    ['.dash-grid .panel', '오늘과 내일의 근무', '누가 나오는지 여기서 바로 봅니다. 오늘·내일 버튼으로 바꿔 볼 수 있습니다.'],
+    ['[data-key="today-open"]', '명단 바꾸기', '갑자기 못 나오는 사람이 있으면 여기서 대타를 찾으세요.'],
+    ['[data-key="today-att"]', '출근 체크', '매일 한 번 누르세요. 지각·결근한 사람만 바꾸고 저장하면 됩니다.'],
+    ['[data-key="today-notice"]', '안내문 복사', '오늘 명단을 카카오톡에 붙여넣을 글로 만들어 줍니다.'],
+    ['.dash-grid .panel:nth-child(2)', '확인이 필요한 일정', '인원 부족, 휴무 충돌처럼 손봐야 할 날짜가 모입니다. 누르면 그 날짜가 열립니다.'],
+    ['.kpis', '이 달 요약', '위쪽에서 고른 달의 물량과 인원 합계입니다.'],
+    ['.charts', '일별 그래프', '막대에 마우스를 올리거나 방향키로 옮기면 값이 보이고, 누르면 그 날짜가 열립니다.'],
+    ['#nav .nav-group:nth-of-type(3)||#bottom-nav', '처음이라면 이 순서로', '① 인원 관리에서 직원 등록 → ② 월간 일괄 입력에서 물량과 필요 인원 입력 후 자동 배정 → ③ 매일 출근 체크'],
+  ],
+  calendar: [
+    ['.month-nav', '볼 달 고르기', '화살표나 연도·월 선택으로 옮기고, 오늘 버튼을 누르면 이번 달로 돌아옵니다.'],
+    ['.cal-sum', '이 달 합계', '총물량, 슈트물량, 근무일, 인원이 부족한 날을 보여 줍니다.'],
+    ['.legend', '색으로 상태 보기', '초록은 정상, 빨강은 인원 부족, 주황은 휴무 충돌이나 미배정입니다.'],
+    ['.cell.today||.cell[data-date]', '날짜를 누르세요', '물량과 필요 인원을 넣고 명단을 짜는 창이 열립니다.'],
+    ['#view [data-act="print-month"]', '인쇄', '달력만 뽑거나, 날짜별 명단까지 같이 뽑을 수 있습니다.'],
+  ],
+  assign: [
+    ['#view .seg', '상태별로 모아 보기', '부족이나 충돌만 골라 볼 수 있습니다. 숫자는 날짜 수입니다.'],
+    ['#view tbody [data-act="open-day"]', '날짜 열기', '날짜를 누르면 배정 창이 열립니다.'],
+    ['#view tbody [data-act="notice-open"]', '그날 안내문', '명단이 있는 날짜의 카카오톡 안내문을 복사합니다.'],
+    ['#view tbody [data-act="day-delete"]', '일정 삭제', '물량과 명단을 지웁니다. 잘못 지웠다면 백업 및 복원에서 되돌릴 수 있습니다.'],
+  ],
+  people: [
+    ['#view [data-act="people-tab"]', '구분별로 보기', '고정·셔틀·자차·가용으로 나눠 봅니다. 숫자는 인원수입니다.'],
+    ['#view [data-act="person-new"]', '한 명 추가', '이름과 구분만 넣어도 등록됩니다. 나머지는 나중에 채워도 됩니다.'],
+    ['#view .toolbar [data-act="bulk-open"]', '여러 명 한 번에', '엑셀 표를 복사해 그대로 붙여넣으세요.'],
+    ['#pp-q', '검색', '이름, 표시명, 전화번호로 찾습니다.'],
+    ['#people-table [data-act="off-person"]', '휴무 정하기', '그 직원의 휴무 달력으로 바로 이동합니다.'],
+    ['#people-table [data-act="person-edit"]', '정보 수정', '이름이나 구분을 바꿔도 지난 근무 기록은 당시 그대로 남길 수 있습니다.'],
+    ['#people-table [data-act="person-delete"]', '직원 삭제', '앞으로의 배정에서 빠집니다. 지난 근무 기록은 남습니다.'],
+    ['[data-key="b-0-name"]', '엑셀에서 붙여넣기', '이 칸을 누르고 붙여넣으면 표가 한꺼번에 채워집니다. 잘못된 칸은 빨갛게 표시됩니다.'],
+    ['#view [data-act="bulk-save"]', '저장', '저장 후 계속 추가를 누르면 표를 비우고 이어서 입력할 수 있습니다.'],
+  ],
+  off: [
+    ['#view .seg', '네 가지 보기', '직원별로 등록하거나, 고정휴무를 한 번에 정하거나, 날짜별·월별로 확인합니다.'],
+    ['#off-people', '직원 고르기', '이름을 누르면 옆에 휴무 달력이 나옵니다. 숫자는 이 달 휴무일입니다.'],
+    ['#off-page [data-act="off-weekly"]', '매주 쉬는 요일', '여기서 켠 요일은 매주 쉽니다. 적용 시작일 이전 기록은 바뀌지 않습니다.'],
+    ['#off-page [data-date]', '하루씩 쉬는 날', '날짜를 여러 개 눌러 한 번에 등록합니다. 고정휴무일을 누르면 그날만 출근으로 바뀝니다.'],
+    ['#off-save-page', '꼭 저장하세요', '이미 배정된 날과 겹치면 명단을 어떻게 할지 물어봅니다.'],
+    ['.weekly-table', '고정휴무 한눈에', '직원마다 쉬는 요일을 누른 뒤 아래의 고정휴무 저장을 누르세요.'],
+  ],
+  batch: [
+    ['.month-nav', '먼저 달을 고르세요', '여기서 고른 달에 입력하고 배정합니다.'],
+    ['#view [data-act="batch-tab"]', '입력 방법', '표에 직접 넣거나, 글자로 한꺼번에 붙여넣을 수 있습니다.'],
+    ['#ratio-shuttle', '셔틀 : 자차 비율', '1명당 출근일 비율입니다. 1:1이면 비슷하게, 1.5:1이면 셔틀이 더 많이 나옵니다.'],
+    ['#streak-max', '연속 근무 제한', '정한 날수를 넘겨 계속 나오지 않도록 자동으로 쉬게 합니다.'],
+    ['#ratio-msg', '예상 출근일', '저장하기 전에 결과를 미리 계산해 보여 줍니다.'],
+    ['table.batch input[data-c="volume"]', '물량과 필요 인원', '엑셀에서 총물량·슈트 원물량·필요 인원을 복사해 시작할 칸에 붙여넣으세요.'],
+    ['#batch-past', '지난 날짜는 기본으로 보호', '켜면 이미 지난 날짜의 명단도 새로 짭니다. 실제 근무 기록이 바뀌니 조심하세요.'],
+    ['#view [data-act="batch-assign"]', '저장하고 자동 배정', '날짜순으로 명단을 짭니다. 이미 명단이 있으면 덮어쓸지 먼저 물어봅니다.'],
+    ['#view [data-act="batch-save"]', '물량만 저장', '명단은 그대로 두고 숫자만 저장합니다.'],
+  ],
+  rules: [
+    ['#ratio-shuttle', '셔틀 쪽 숫자', '커질수록 셔틀이 더 자주 나옵니다. 2로 하면 셔틀 한 명이 자차 한 명보다 약 2배 나옵니다.'],
+    ['#view [data-act="ratio-preset"]', '자주 쓰는 비율', '누르면 숫자가 바로 들어갑니다.'],
+    ['#streak-max', '최대 며칠 연속', '제한 때문에 한꺼번에 쉬지 않도록 미리 나눠 쉬게 배정합니다.'],
+    ['#streak-fixed', '고정인원도 쉬게 하려면', '꺼 두면 고정인원은 휴무일만 빼고 매일 배정됩니다.'],
+    ['#view [data-act="ratio-save"]', '규칙만 저장', '이미 짜 둔 명단은 바뀌지 않습니다. 바꾸려면 저장하고 자동 배정을 누르세요.'],
+  ],
+  warnings: [
+    ['#wn-list', '누적 현황', '3회부터 자동 배정에서 빠집니다. 이름을 누르면 이력이 나오고, 거기서 취소할 수 있습니다.'],
+    ['#wn-p', '직접 등록', '직원, 날짜, 사유를 고릅니다. 지각·결근은 출근 체크에서도 바로 등록할 수 있습니다.'],
+    ['#view [data-act="warn-add"]', '등록', '3회가 되면 이미 배정된 일정을 어떻게 할지 물어봅니다. 하루만 예외로 배정할 수도 있습니다.'],
+  ],
+  stats: [
+    ['.month-nav', '볼 달 고르기', '통계는 여기서 고른 달 기준입니다.'],
+    ['#view .hint.info', '실제 비율과 설정 비율', '둘이 다르면 지난 명단이 그대로 있거나, 거의 모두 나와야 하는 물량일 수 있습니다.'],
+    ['#stats-table .meter', '이 달 근무', '출근일입니다. 결근한 날은 빠지고, 앞으로 배정된 날은 포함됩니다.'],
+    ['#stats-table .date-btn', '근무 날짜', '숫자를 누르면 그 날짜가 열립니다.'],
+    ['[data-key="ps-open"]', '개인별 안내문', '직원마다 근무일을 적은 글을 만들어 한 명씩 복사합니다.'],
+  ],
+  notice: [
+    ['.vars', '자동으로 바뀌는 글자', '누르면 커서 자리에 들어갑니다. 복사할 때 날짜와 명단 같은 실제 값으로 바뀝니다.'],
+    ['#nt-body', '기본 문구', '늘 쓰는 문구를 적어 두세요.'],
+    ['#view [data-act="nt-save"]', '저장', '저장하면 다음 안내문부터 이 문구를 씁니다.'],
+    ['#nt-preview', '미리보기', '고른 날짜의 실제 명단으로 보여 줍니다.'],
+  ],
+  backup: [
+    ['#view [data-act="backup-now"]', '백업은 자주', '데이터는 이 브라우저에만 있습니다. 일주일에 한 번은 파일로 받아 두세요.'],
+    ['#view [data-act="restore-pick"]', '복원', '백업 파일의 내용으로 바꿉니다. 바꾸기 직전 데이터는 자동으로 보관합니다.'],
+    ['#bk-auto', '자동 백업', '복원 직전의 데이터로 되돌릴 수 있습니다.'],
+    ['#bk-trash', '삭제한 일정', '실수로 지운 날짜를 여기서 살립니다.'],
+    ['#set-name', '물류센터 이름', '메뉴와 인쇄물 위쪽에 표시됩니다.'],
+  ],
+  export: [
+    ['#view [data-act="csv-month"]', '엑셀용 파일', '엑셀에서 열 수 있는 CSV 파일로 저장합니다.'],
+    ['#view [data-act="print-month"]', '인쇄', 'A4 크기에 맞춰 뽑습니다.'],
+    ['#view [data-act="share-view"]', '보기만 하는 파일', '다른 사람에게 보낼 때 쓰세요. 전화번호와 경고 기록은 들어가지 않습니다.'],
+    ['#view [data-act="share-app"]', '편집하는 파일', '다른 PC에서 이어서 쓸 때 씁니다. 서로 자동으로 맞춰지지는 않습니다.'],
+  ],
+  'day-edit': [
+    ['#dd-volume', '물량 입력', '총물량과 슈트 원물량을 넣으면 슈트물량은 자동으로 계산됩니다.'],
+    ['#day .stepper', '총 필요 인원', '고정인원까지 포함한 숫자입니다. 새 날짜는 숫자를 바꾸면 명단도 바로 바뀝니다.'],
+    ['[data-key="dd-copy-week"]', '지난주 값 가져오기', '같은 요일의 물량과 필요 인원을 한 번에 넣습니다.'],
+    ['[data-key="hint-fill"]', '부족한 자리 채우기', '다음 순번 직원을 자동으로 넣습니다.'],
+    ['#dd-un', '못 나오는 사람', '이 날짜에만 못 나오는 직원을 표시합니다. 휴무자는 자동으로 빠집니다.'],
+    ['#dd-exc details', '경고 3회 이상', '꼭 필요한 날은 하루만 예외로 승인할 수 있습니다.'],
+    ['#dd-roster .who', '이름을 누르면 대타', '대신 나올 사람을 추천순으로 보여 줍니다. 옆 숫자는 이 달 출근일입니다.'],
+    ['[data-key="dd-reassign"]', '자동 재배정', '명단을 처음부터 다시 짭니다. 저장하기 전에는 반영되지 않습니다.'],
+    ['#dd-add', '직접 추가', '원하는 직원을 골라 넣습니다.'],
+    ['[data-key="dd-save"]', '저장해야 반영됩니다', '저장 후 다음 날짜를 누르면 이어서 입력할 수 있습니다.'],
+  ],
+  'day-list': [
+    ['#day-list .strip', '이 날짜 요약', '필요 인원과 실제 배정, 부족 인원을 보여 줍니다.'],
+    ['#day-list .groups', '구분별 명단', '출근 체크를 했다면 이름 옆에 지각·결근이 표시됩니다.'],
+    ['[data-key="dd-att"]', '출근 체크', '오늘이나 지난 날짜에서만 나옵니다.'],
+    ['#day-foot [data-v="edit"]', '명단 수정', '대타를 찾거나 인원을 바꿀 때 누르세요.'],
+    ['#day-foot [data-act="notice-open"]', '안내문 복사', '저장된 명단으로 카카오톡 안내문을 만듭니다.'],
+  ],
+  attend: [
+    ['.att-list', '다른 사람만 바꾸세요', '처음에는 모두 출근입니다. 지각·결근한 사람만 누르면 됩니다.'],
+    ['#attend .strip', '인원 확인', '출근, 지각, 결근 인원이 바로 계산됩니다.'],
+    ['[data-act="att-clear"]', '체크 지우기', '그날 출근 표시를 모두 지웁니다. 명단은 남습니다.'],
+    ['[data-key="att-save"]', '저장', '저장하면 경고를 등록할지 물어봅니다. 오늘 결근이 있으면 대타부터 물어봅니다.'],
+  ],
+  swap: [
+    ['#swap .check', '출근 불가 표시', '켜 두면 다시 자동 배정해도 이 날짜에는 들어가지 않습니다.'],
+    ['#swap-list', '추천순 후보', '맨 위가 다음 순번입니다. 교체를 누르면 바로 바뀝니다.'],
+    ['[data-act="swap-drop"]', '대타 없이 빼기', '자리를 비워 두고 나중에 채울 때 씁니다.'],
+  ],
+  kakao: [
+    ['#kk-opts .seg', '누구에게 보낼지', '전체나 셔틀만, 자차만 골라 만들 수 있습니다.'],
+    ['#kk-opts .seg:last-child', '이름 표시', '카카오톡 표시명, 실명, 이름 없이 본문만 중에서 고릅니다.'],
+    ['#kk-text', '고쳐도 됩니다', '여기서 고친 글은 이번 복사에만 적용됩니다.'],
+    ['[data-act="kk-copy"]', '복사', '복사한 뒤 카카오톡 대화창에 붙여넣으세요.'],
+  ],
+  personal: [
+    ['.ps-nav', '직원 고르기', '화살표로 넘깁니다. 이미 복사한 사람에게는 ✓ 표시가 붙습니다.'],
+    ['#ps-text', '개인 안내문', '그 직원의 근무일만 들어갑니다.'],
+    ['[data-key="ps-next"]', '복사하고 다음 사람', '누르고 카카오톡에 붙여넣기를 반복하면 됩니다.'],
+    ['#personal .fold', '문구 바꾸기', '모든 직원에게 쓰는 기본 문구를 바꿉니다.'],
+  ],
+  person: [
+    ['#pf-name', '이름과 구분', '이 두 가지만 넣어도 저장됩니다.'],
+    ['#pf .fold', '휴무 설정', '쉬는 요일과 날짜를 여기서도 정할 수 있습니다.'],
+    ['#person .primary', '저장', '이름이나 구분을 바꾸면 이미 짠 명단에도 반영할지 물어봅니다.'],
+  ],
+};
+const guideKey = (modalId) => (modalId === 'day' ? 'day-' + dayDraft.tab : modalId);
+const guideButton = (key, small = false) => html`<button type="button" class="${small ? 'icon-btn guide-mini' : 'btn guide-btn'}" data-act="guide-open" data-g="${key}" data-key="guide-${key}" aria-label="사용 방법 가이드" title="사용 방법 가이드">${icon('help')}${!small && html`<span class="hide-mobile">가이드</span>`}</button>`;
+let guide = null;
+const shown = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !(r.right <= 0 || r.left >= innerWidth); };
+/** 지금 조작할 수 있는 범위(맨 위 창 또는 화면)에서 보이는 첫 대상 */
+function guideTarget(sel) {
+  const scope = guide && guide.modal ? $(guide.modal) : $('app'); if (!scope) return null;
+  for (const s of sel.split('||')) { const el = [...scope.querySelectorAll(s)].find(shown); if (el) return el; }
+  return null;
+}
+on('guide-open', (el) => {
+  const top = modals[modals.length - 1], key = el.dataset.g === 'modal' ? guideKey(top.id) : el.dataset.g;
+  guide = { modal: top ? top.id : null, opener: el.dataset.key, i: 0, steps: [] };
+  guide.steps = (GUIDES[key] || []).filter(([sel]) => guideTarget(sel));
+  if (!guide.steps.length) { guide = null; toast('지금 화면에는 설명할 항목이 없습니다'); return; }
+  document.body.classList.remove('nav-open');
+  const box = document.createElement('div'); box.id = 'guide';
+  box.innerHTML = out(html`<div id="guide-spot"></div><div id="guide-bubble" role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-describedby="guide-text"></div>`);
+  document.body.append(box); $('app').inert = true; modals.forEach((m) => { m.el.inert = true; });
+  guide.timer = setInterval(placeGuide, 250);                             // 화면이 다시 그려지거나 스크롤돼도 위치 유지
+  drawGuide();
+});
+function closeGuide() {
+  if (!guide) return;
+  const key = guide.opener; clearInterval(guide.timer); guide = null; $('guide').remove(); syncInert();
+  const b = document.querySelector(`[data-key="${key}"]`); if (b) b.focus({ preventScroll: true });
+}
+function drawGuide() {
+  const { steps, i } = guide, [sel, title, text] = steps[i], el = guideTarget(sel), last = i === steps.length - 1;
+  fill('guide-bubble', html`<i class="tail"></i><div class="guide-head"><b id="guide-title">${title}</b><button type="button" class="icon-btn" data-act="guide-close" aria-label="가이드 닫기">${icon('x')}</button></div><p id="guide-text">${text}</p>
+<div class="guide-foot"><span>${i + 1} / ${steps.length}</span><button type="button" class="btn small" data-act="guide-step" data-n="-1" data-key="guide-prev" ${i ? '' : new Safe('disabled')}>이전</button><button type="button" class="btn small primary" data-act="guide-step" data-n="1" data-key="guide-next">${last ? '완료' : '다음'}</button></div>`);
+  if (el) el.scrollIntoView({ block: el.getBoundingClientRect().height > innerHeight * 0.5 ? 'start' : 'center', inline: 'nearest' });
+  placeGuide(); document.querySelector('#guide [data-key="guide-next"]').focus({ preventScroll: true });
+}
+function placeGuide() {
+  if (!guide) return;
+  const el = guideTarget(guide.steps[guide.i][0]), spot = $('guide-spot'), b = $('guide-bubble'), tail = b.querySelector('.tail');
+  const W = document.documentElement.clientWidth, H = innerHeight, M = 10, bw = b.offsetWidth, bh = b.offsetHeight;
+  if (!el) { spot.style.cssText = 'left:50%;top:50%;width:0;height:0'; b.style.cssText = `left:${(W - bw) / 2}px;top:${(H - bh) / 2}px`; tail.hidden = true; return; }
+  const r = el.getBoundingClientRect(), bar = guide.modal || el.closest('#topbar') ? 0 : $('topbar').offsetHeight;
+  const x1 = Math.max(2, r.left - 5), x2 = Math.min(W - 2, r.right + 5), y1 = Math.max(bar + 2, r.top - 5), y2 = Math.max(y1 + 8, Math.min(H - 2, r.bottom + 5));
+  spot.style.cssText = `left:${x1}px;top:${y1}px;width:${x2 - x1}px;height:${y2 - y1}px`;
+  const below = H - y2 - M - 12 >= bh, above = y1 - M - 12 >= bh, top = below ? y2 + 12 : above ? y1 - bh - 12 : H - bh - M - 6;
+  const cx = (x1 + x2) / 2, left = Math.min(Math.max(M, cx - bw / 2), W - bw - M);
+  b.style.cssText = `left:${left}px;top:${top}px`;
+  tail.hidden = !below && !above; tail.className = 'tail ' + (below ? 'up' : 'down'); tail.style.left = Math.min(Math.max(16, cx - left), bw - 16) + 'px';
+}
+const guideMove = (n) => { const i = guide.i + n; if (i < 0) return; if (i >= guide.steps.length) closeGuide(); else { guide.i = i; drawGuide(); } };
+on('guide-step', (el) => guideMove(+el.dataset.n));
+on('guide-close', closeGuide);
+window.addEventListener('resize', placeGuide);
+window.addEventListener('scroll', placeGuide, true);
+window.addEventListener('keydown', (e) => {                                // 가이드가 열려 있으면 뒤 화면의 단축키보다 먼저 처리
+  if (!guide) return;
+  const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (e.key === 'Tab') {
+    const f = [...document.querySelectorAll('#guide-bubble button:not([disabled])')], i = f.indexOf(document.activeElement);
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); e.preventDefault(); e.stopImmediatePropagation(); return;
+  }
+  if (e.key === 'Escape') closeGuide(); else if (n) guideMove(n); else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+
+/* ============================================================
  * 13. 월간 일괄 입력
  * ============================================================ */
 const BATCH_COLS = ['volume', 'chuteRaw', 'need'];
@@ -1982,7 +2198,7 @@ function ratioParse() {
 }
 const ratioDirty = () => { const f = ratioParse(), c = state.settings.flowRatio; const v = ratioView(), k = state.settings.streak; return !f || f.shuttle !== c.shuttle || f.car !== c.car || v.max !== k.max || v.fixed !== k.fixed; };
 const streakOf = () => { const v = ratioView(); return { max: v.max, fixed: v.fixed }; };
-const ratioPanel = () => { const v = ratioView(); return html`<section class="panel ratio"><div class="panel-head"><h2>자동 배정 규칙</h2><button type="button" class="btn" data-act="ratio-save" data-key="ratio-save">규칙 저장</button></div>
+const ratioPanel = () => { const v = ratioView(); return html`<section class="panel ratio"><div class="panel-head"><h2>자동 배정 규칙 ${guideButton('rules', true)}</h2><button type="button" class="btn" data-act="ratio-save" data-key="ratio-save">규칙 저장</button></div>
 <div class="row ratio-row"><span class="rule">셔틀 : 자차 출근일 비율<small>1명당 출근일</small></span><label class="inline">셔틀 <input id="ratio-shuttle" data-in="ratio" data-c="shuttle" inputmode="decimal" maxlength="5" autocomplete="off" value="${v.shuttle}"></label><b>:</b><label class="inline">자차 <input id="ratio-car" data-in="ratio" data-c="car" inputmode="decimal" maxlength="5" autocomplete="off" value="${v.car}"></label>${RATIO_PRESETS.map(([a, b, t]) => html`<button type="button" class="chip" data-act="ratio-preset" data-s="${a}" data-v="${b}" data-key="ratio-${a}-${b}" aria-pressed="false">${t}</button>`)}</div>
 <div class="row ratio-row"><span class="rule">연속 근무 제한</span><select id="streak-max" data-change="streak" aria-label="연속 근무 제한">${STREAK_CHOICES.map((n) => html`<option value="${n}" ${n === v.max ? new Safe('selected') : ''}>${n ? `최대 ${n}일 연속` : '제한 없음'}</option>`)}</select><label class="check"><input type="checkbox" id="streak-fixed" data-change="streak" ${v.fixed ? new Safe('checked') : ''}>고정인원에게도 적용</label><small class="muted">한꺼번에 쉬지 않도록 미리 나눠서 쉬게 배정합니다.</small></div><p id="ratio-msg" class="help" role="status"></p></section>`; };
 /** 이 비율로 이 달을 다시 배정했을 때의 1명당 평균 출근일 (저장하지 않는 계산) */
@@ -2289,8 +2505,8 @@ function viewBackup() {
   return html`<div class="split half"><section class="panel"><div class="panel-head"><h2>백업 파일 저장</h2></div><p>인원, 휴무, 물량, 명단, 경고 기록, 안내문을 JSON 파일 하나로 저장합니다.</p><label class="check"><input type="checkbox" id="bk-personal" checked>전화번호 · 생년월일 · 성별 · 카톡 표시명 포함</label><p class="muted">끄면 복원할 때 이 정보가 비어 있게 됩니다. 파일은 암호화되지 않으니 안전한 곳에 보관하세요.</p><button type="button" class="btn primary" data-act="backup-now">${icon('out')}백업 파일 받기</button></section>
 <section class="panel"><div class="panel-head"><h2>백업 파일 복원</h2></div><p>기존 프로그램의 백업 파일(JSON)과 공유 파일(HTML)도 그대로 불러올 수 있습니다. 내용을 먼저 검사하고, 복원 직전에 지금 데이터를 자동 백업합니다.</p><button type="button" class="btn" data-act="restore-pick">${icon('db')}파일 선택</button>
 ${old.length > 0 && html`<h3 class="sub">이 브라우저에 남아 있는 기존 프로그램 데이터</h3><table class="plain"><tbody>${old.map((k) => { let n = null; try { const o = JSON.parse(safeStorage.get(k)); if (isLegacy(o)) n = `인원 ${o.fixed.length + o.pool.length}명, 일정 ${Object.keys(o.days).length}일`; } catch { n = null; } return html`<tr><td>${n || '읽을 수 없는 데이터'}</td><td class="ops">${n && html`<button type="button" class="btn small" data-act="legacy-import" data-k="${k}">불러오기</button>`}</td></tr>`; })}</tbody></table>`}</section></div>
-<div class="split half"><section class="panel"><div class="panel-head"><h2>자동 백업 <small>최근 5개</small></h2></div>${baks.length ? autoBackupList() : html`<p class="muted pad">복원하거나 초기화하기 직전의 데이터가 여기에 보관됩니다.</p>`}</section>
-<section class="panel"><div class="panel-head"><h2>삭제한 일정</h2></div>${state.trash.length ? html`<div class="scroll-box"><table class="plain"><tbody>${state.trash.map((t) => html`<tr><td><b>${t.date}</b> (${WEEK[dow(t.date)]})</td><td>명단 ${t.day.roster.length}명</td><td class="muted">${kst(t.at)} 삭제</td><td class="ops"><button type="button" class="btn small" data-act="trash-restore" data-id="${t.id}">되돌리기</button></td></tr>`)}</tbody></table></div>` : html`<p class="muted pad">삭제한 일정이 없습니다.</p>`}</section></div>
+<div class="split half"><section class="panel" id="bk-auto"><div class="panel-head"><h2>자동 백업 <small>최근 5개</small></h2></div>${baks.length ? autoBackupList() : html`<p class="muted pad">복원하거나 초기화하기 직전의 데이터가 여기에 보관됩니다.</p>`}</section>
+<section class="panel" id="bk-trash"><div class="panel-head"><h2>삭제한 일정</h2></div>${state.trash.length ? html`<div class="scroll-box"><table class="plain"><tbody>${state.trash.map((t) => html`<tr><td><b>${t.date}</b> (${WEEK[dow(t.date)]})</td><td>명단 ${t.day.roster.length}명</td><td class="muted">${kst(t.at)} 삭제</td><td class="ops"><button type="button" class="btn small" data-act="trash-restore" data-id="${t.id}">되돌리기</button></td></tr>`)}</tbody></table></div>` : html`<p class="muted pad">삭제한 일정이 없습니다.</p>`}</section></div>
 <div class="split half"><section class="panel"><div class="panel-head"><h2>환경 설정</h2></div><div class="fields"><label>물류센터 이름<input id="set-name" maxlength="40" value="${state.settings.centerName}"></label></div><div class="row end"><button type="button" class="btn" data-act="settings-save">설정 저장</button></div><p class="muted">근무표 저장 용량 약 ${fmt(Math.ceil(size / 1024))}KB (브라우저 한도는 보통 약 5,000KB이며 자동 백업도 함께 사용합니다)</p></section>
 <section class="panel"><div class="panel-head"><h2>데이터 보관 안내</h2></div><ul class="notes"><li>데이터는 <b>이 브라우저에만</b> 저장됩니다. 다른 PC·휴대폰과 자동으로 동기화되지 않습니다.</li><li>다른 기기에서 쓰려면 백업 파일을 옮겨 복원하세요.</li><li>방문 기록·사이트 데이터를 지우거나 시크릿 창을 쓰면 데이터가 사라질 수 있습니다. 주기적으로 백업하세요.</li><li>이 HTML 파일의 위치나 이름을 바꾸면 브라우저에 따라 빈 화면으로 시작할 수 있습니다. 그때도 백업 파일로 복원하면 됩니다.</li></ul>
 <div class="row end">${!demoMode && html`<button type="button" class="btn" data-act="demo-enter">예시 데이터 체험</button>`}<button type="button" class="btn danger-text" data-act="wipe">${demoMode ? '예시 데이터 다시 만들기' : '전체 데이터 초기화'}</button></div></section></div>`;
