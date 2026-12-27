@@ -111,8 +111,9 @@ table.grid input,table.grid select{width:100%;border:1px solid transparent;borde
 .hist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.hist .off b,.hist .off .grow{text-decoration:line-through;color:var(--ink3)}
 #nt-preview{white-space:pre-wrap;font:inherit;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0 0;max-height:440px;overflow:auto;line-height:1.65}
 .weekly-table td,.weekly-table th{text-align:center}.weekly-table td:nth-child(-n+2),.weekly-table th:nth-child(-n+2){text-align:left}.weekly-table .chip{min-width:40px;padding:4px}.cal-sum{margin-bottom:12px;max-width:640px}
-.ratio{margin-bottom:14px}.ratio-row{flex-wrap:wrap;margin-top:8px;justify-content:flex-start}.ratio-row input{width:76px;text-align:center}.ratio .help{margin:10px 0 0}.ratio .help.bad{color:var(--bad,#c62828)}
+.ratio{margin-bottom:14px}.ratio-row{flex-wrap:wrap;margin-top:8px;justify-content:flex-start}.ratio-row label.inline input{width:76px;text-align:center}.att-note{margin:0 0 8px}.ratio .help{margin:10px 0 0}.ratio .help.bad{color:var(--bad,#c62828)}
 .pill .who{display:inline-flex;align-items:center;gap:5px;width:auto;padding:0 2px 0 9px;color:var(--ink)}.pill .who:hover{color:var(--blue);text-decoration:underline}.pill .who small{color:var(--ink3);font-size:11px}.dash-act{margin-top:12px;justify-content:flex-end}.dash-grid+.kpis{margin-top:14px}#dd-legend{margin:0 0 6px;font-size:13px}#swap .check{margin:10px 0 2px}#swap-q{margin:12px 0 8px;width:100%}
+.rule{min-width:170px;font-size:13px;color:var(--ink2)}.rule small{display:block;color:var(--ink3)}.ratio-row select{width:auto}.att-list{margin:10px 0}.att-row{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid var(--line)}.att-row b{min-width:64px;font-weight:500}.att-row .seg{margin-left:auto}.att-row .seg .on.late{background:var(--warn-s);color:var(--warn)}.att-row .seg .on.absent{background:var(--bad-s);color:var(--bad)}sup.bad{color:var(--bad)}sup.warn{color:var(--warn)}.ps-nav{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}.ps-nav select{flex:1 1 150px;min-width:0}
 /* 모달 */
 .overlay{position:fixed;inset:0;background:rgba(20,30,48,.42);z-index:100;display:grid;place-items:center;padding:20px}.modal{background:#fff;border-radius:8px;width:min(620px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 10px 34px rgba(18,30,52,.2)}.modal.wide{width:min(780px,100%);height:calc(100dvh - 40px);max-height:920px}.modal.small{width:min(500px,100%)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:16px}.modal-body{padding:14px 18px;overflow-y:auto;overscroll-behavior:contain;flex:1}.modal-foot{display:flex;gap:8px;padding:11px 18px;border-top:1px solid var(--line);flex-wrap:wrap;justify-content:flex-end;align-items:center}.ask-msg{white-space:pre-line;margin-bottom:8px}.day-nav{display:flex;align-items:center;gap:4px}
@@ -142,7 +143,7 @@ table.cards thead{display:none}table.cards,table.cards tbody{display:block}table
 table.grid{min-width:0}table.grid thead{display:none}table.grid,table.grid tbody{display:block}table.grid tr:not(.row-msg){display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;border:1px solid var(--line);border-radius:var(--r);padding:10px;margin-bottom:8px;position:relative}table.grid td{border:0!important;padding:0!important;display:grid;align-content:start}table.grid td[data-l]::before{content:attr(data-l);font-size:12px;color:var(--ink3)}table.grid td input,table.grid td select{border:1px solid var(--line2);border-radius:var(--r);min-height:42px;background:#fff}
 table.bulk .no{grid-column:1/-1;font-weight:600}table.bulk .no::after{content:"번째 직원"}table.bulk .no{display:block!important}table.bulk .ops{position:absolute;right:4px;top:2px}table.bulk .row-msg:not([hidden]){display:block;margin:-6px 0 8px}table.bulk .row-msg td:first-child{display:none}table.bulk .row-msg td{padding:6px 10px!important;border-radius:var(--r)}
 table.batch tr:not(.row-msg){grid-template-columns:repeat(3,1fr)!important}table.batch .lead,table.batch .wd{align-self:center;font-weight:600}table.batch .wd{grid-column:2/4}table.batch td.n{text-align:left}
-.overlay{padding:0;place-items:end center}.modal,.modal.wide{width:100%;max-height:94dvh;border-radius:12px 12px 0 0}.modal.wide{height:94dvh}.modal-body{padding:14px}.tabs{margin:-14px -14px 12px;padding:0 14px}.tabs button{flex:1}.modal-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.modal-foot .btn{flex:1 1 auto}.modal-foot .grow{display:none}#day .fields{grid-template-columns:1fr 1fr}.cand{flex-wrap:wrap}.cand small{flex:1 1 90px}.dp-grid button{min-height:44px}.pill button{width:38px;height:38px}.pill .who{width:auto}.dash-act .btn{flex:1}.sticky-foot .btn{padding:6px 8px}.exports li .row{width:100%}.exports li .row>.btn{flex:1}.weekly .days{width:100%}.weekly .days .chip{flex:1}}
+.overlay{padding:0;place-items:end center}.modal,.modal.wide{width:100%;max-height:94dvh;border-radius:12px 12px 0 0}.modal.wide{height:94dvh}.modal-body{padding:14px}.tabs{margin:-14px -14px 12px;padding:0 14px}.tabs button{flex:1}.modal-foot{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.modal-foot .btn{flex:1 1 auto}.modal-foot .grow{display:none}#day .fields{grid-template-columns:1fr 1fr}.cand{flex-wrap:wrap}.cand small{flex:1 1 90px}.dp-grid button{min-height:44px}.pill button{width:38px;height:38px}.pill .who{width:auto}.dash-act .btn{flex:1}.rule{flex:1 1 100%;min-width:0}.rule small{display:inline;margin-left:6px}.filters .seg{flex:1 1 100%}.filters .seg button{flex:1}.sticky-foot .btn{padding:6px 8px}.exports li .row{width:100%}.exports li .row>.btn{flex:1}.weekly .days{width:100%}.weekly .days .chip{flex:1}}
 @media(max-width:640px){.weekly-table th,.weekly-table td{padding:5px 2px}.weekly-table th:nth-child(2),.weekly-table td:nth-child(2){display:none}.weekly-table .chip{min-width:34px;min-height:40px}}
 /* 인쇄 */
 @media print{body{background:#fff}#root>*:not(#print-root){display:none!important}#print-root{display:block}.pr{font-size:10px;color:#000}.pr h1{font-size:16px;margin-bottom:2px}.pr h2{font-size:13px;margin:4px 0 6px}.pr p{margin-bottom:6px}.pr table{border-collapse:collapse;width:100%}.pr th,.pr td{border:1px solid #999;padding:3px 4px;vertical-align:top;color:#000;font-size:10px}.pr th{background:#f0f0f0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pr-cal{table-layout:fixed}.pr-cal td{height:23mm}.pr-cal th{text-align:center}.pr-cal .bad{color:#b00020;font-weight:700}.pr-cal .warn{color:#8a4b00;font-weight:700}.pr-break{break-before:page}.pr-list thead{display:table-header-group}.pr-list tr{break-inside:avoid}.pr-kv{margin-bottom:10px}.pr-list td:last-child{min-width:12mm}}
@@ -180,6 +181,8 @@ const WEEK = '일월화수목금토';
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 const DEFAULT_TEMPLATE = '[물류센터 출근 안내]\n{날짜} ({요일}) · {구분} {인원}명\n\n{명단}\n\n출근 가능 여부를 답장으로 알려주세요.';
 const NOTICE_VARS = ['날짜', '요일', '구분', '인원', '명단', '총물량', '슈트물량', '필요인원', '배정인원', '부족인원'];
+const PERSONAL_TEMPLATE = '{이름}님, {월} 근무 안내드립니다.\n\n근무일 {근무일수}일\n{근무일}\n\n변경이 필요하면 미리 알려주세요.';
+const PERSONAL_VARS = ['이름', '표시명', '월', '근무일수', '근무일'];
 const NAME_MODES = ['@카카오톡 표시명', '실명', '본문만 표시'];
 
 /* ---------- 날짜: 모두 'YYYY-MM-DD' 문자열, 계산은 UTC 정오 없이 UTC 자정 기준 ---------- */
@@ -224,8 +227,8 @@ const uniq = (a) => [...new Set(a)];
 const emptyState = () => ({
   schemaVersion: SCHEMA_VERSION, rev: 0, updatedAt: null,
   people: [], days: {}, warnings: [], trash: [],
-  notice: { body: DEFAULT_TEMPLATE, style: 0 },
-  settings: { centerName: '물류센터', lastBackupAt: null, flowRatio: { shuttle: 1, car: 1 } },
+  notice: { body: DEFAULT_TEMPLATE, style: 0, personal: PERSONAL_TEMPLATE },
+  settings: { centerName: '물류센터', lastBackupAt: null, flowRatio: { shuttle: 1, car: 1 }, streak: { max: 6, fixed: false } },
 });
 const blankDay = () => ({ volume: null, chuteRaw: null, need: null, unavailable: [], roster: [], mode: 'auto', exceptions: [], offSnap: [], savedAt: null });
 
@@ -251,13 +254,33 @@ function offKind(p, date) {
 const OFF_LABEL = { weekly: '고정휴무', date: '개별휴무', both: '고정·개별휴무' };
 const offPeople = (st, date) => activePeople(st).filter((p) => offKind(p, date));
 
+/* ---------- 출근 체크: 명단 항목의 att = 'ok' 출근 | 'late' 지각 | 'absent' 결근 | 없음(체크 전) ----------
+ * 결근은 명단에 기록으로 남기되 근무 횟수·배정 인원·순번 계산에서는 뺀다. */
+const ATT = [['ok', '출근'], ['late', '지각'], ['absent', '결근']];
+const present = (e) => e.att !== 'absent';
+const workers = (d) => d.roster.filter(present);
+const hasAtt = (d) => Boolean(d) && d.roster.some((e) => e.att);
+
+/* ---------- 연속 근무 제한 ---------- */
+const STREAK_CHOICES = [0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const workedOn = (st, id, date) => { const d = st.days[date]; return Boolean(d) && d.roster.some((e) => e.id === id && present(e)); };
+/** 이 날짜에 근무하면 며칠 연속이 되는지. 뒤쪽에 이미 배정된 날까지 이어서 센다 */
+function streakWith(st, id, date, cap = 60) {
+  let n = 1;
+  for (let k = addDays(date, -1); n <= cap && workedOn(st, id, k); k = addDays(k, -1)) n++;
+  for (let k = addDays(date, 1); n <= cap && workedOn(st, id, k); k = addDays(k, 1)) n++;
+  return n;
+}
+const streakApplies = (st, p) => st.settings.streak.max > 0 && (p.type !== 'fixed' || st.settings.streak.fixed);
+const overStreak = (st, p, date) => streakApplies(st, p) && streakWith(st, p.id, date, st.settings.streak.max) > st.settings.streak.max;
+
 /* ---------- 근무 이력 ---------- */
 /** 기존 규칙: 대상 날짜 '이전' 일정에서 고정 외(유동)로 근무한 횟수와 마지막 근무일 */
 function flowHistory(st, date) {
   const m = new Map();
   for (const k of Object.keys(st.days).sort()) {
     if (k >= date) break;
-    for (const e of st.days[k].roster) if (e.type !== 'fixed' && e.id) m.set(e.id, { count: (m.get(e.id)?.count || 0) + 1, last: k });
+    for (const e of st.days[k].roster) if (present(e) && e.type !== 'fixed' && e.id) m.set(e.id, { count: (m.get(e.id)?.count || 0) + 1, last: k });
   }
   return (id) => m.get(id) || { count: 0, last: '' };
 }
@@ -274,19 +297,20 @@ const ratioEven = (st) => st.settings.flowRatio.shuttle === st.settings.flowRati
 /** 같은 달에 배정된 날 수 (대상 날짜 제외). 셔틀·자차를 공평하게 나누는 기준 */
 function monthCounts(st, date) {
   const m = new Map(), ym = date.slice(0, 7);
-  for (const [k, d] of Object.entries(st.days)) if (k !== date && k.startsWith(ym)) for (const e of d.roster) if (e.id) m.set(e.id, (m.get(e.id) || 0) + 1);
+  for (const [k, d] of Object.entries(st.days)) if (k !== date && k.startsWith(ym)) for (const e of d.roster) if (e.id && present(e)) m.set(e.id, (m.get(e.id) || 0) + 1);
   return (id) => m.get(id) || 0;
 }
 
-/** 배정 불가 사유: 'off' | 'unavailable' | 'warn' | 'type' | null */
+/** 배정 불가 사유: 'off' | 'unavailable' | 'warn' | 'type' | 'streak' | null */
 function blockReason(st, p, date, { unavailable = [], exceptions = [] } = {}) {
   if (offKind(p, date)) return 'off';
   if (unavailable.includes(p.id)) return 'unavailable';
   if (isLocked(st, p.id) && !exceptions.includes(p.id)) return 'warn';
   if (p.type === 'none') return 'type';
+  if (overStreak(st, p, date)) return 'streak';
   return null;
 }
-const BLOCK_LABEL = { off: '휴무', unavailable: '출근 불가', warn: '경고 3회 이상', type: '구분 미설정' };
+const BLOCK_LABEL = { off: '휴무', unavailable: '출근 불가', warn: '경고 3회 이상', type: '구분 미설정', streak: '연속 근무 제한' };
 
 /** 순위대로 정렬된 후보. 고정 → (예외 승인) → 셔틀·자차 → 가용(마지막).
  * 셔틀·자차는 한 묶음으로 보고 설정한 비율 대비 이 달 출근일이 적은 사람부터, 같으면 셔틀 → 누적 횟수 → 마지막 근무일 → 등록 순서 */
@@ -299,6 +323,26 @@ function rankCandidates(st, date, ctx) {
   flow.sort((a, b) => b.e - a.e || last(a.p) - last(b.p) || a.m - b.m || TYPE_IDS.indexOf(a.p.type) - TYPE_IDS.indexOf(b.p.type) || a.h.count - b.h.count
     || (a.h.last < b.h.last ? -1 : a.h.last > b.h.last ? 1 : 0) || a.i - b.i);
   return { fixed, flow: flow.map((x) => x.p) };
+}
+/**
+ * 연속 근무 제한 때문에 여러 명이 같은 날 한꺼번에 쉬게 되는 것을 막는다.
+ * 하루에 쉴 수 있는 여유 인원(slack)으로 앞으로 남은 날에 다 쉴 수 없을 때만, 오래 연속 근무한 사람부터 미리 쉬게 하고 다음 순번을 넣는다.
+ */
+function spreadRest(st, date, order, total, exceptions) {
+  const L = st.settings.streak.max, pick = order.slice(0, total), bench = order.slice(total);
+  if (!L || !bench.length) return pick;
+  const run = new Map(order.map((p) => [p.id, streakApplies(st, p) && !exceptions.includes(p.id) ? streakWith(st, p.id, date, L) - 1 : 0]));
+  const slack = bench.length + activePeople(st).filter((p) => !offKind(p, date) && overStreak(st, p, date)).length;
+  for (let s = L - 1; s > 0; s--) {
+    const long = (p) => run.get(p.id) >= s, must = order.filter(long).length - slack * (L - s);
+    while (bench.filter(long).length < must) {
+      const i = bench.findIndex((p) => !long(p)); if (i < 0) break;
+      let o = -1; pick.forEach((p, j) => { if (long(p) && (o < 0 || run.get(p.id) >= run.get(pick[o].id))) o = j; });
+      if (o < 0) break;
+      const [out] = pick.splice(o, 1), [inn] = bench.splice(i, 1); pick.push(inn); bench.push(out);
+    }
+  }
+  return pick;
 }
 const minNeed = (st) => activePeople(st).filter((p) => p.type === 'fixed').length;
 const entryOf = (st, p, src, exceptions = []) => {
@@ -315,13 +359,14 @@ function autoAssign(st, date, { need, unavailable = [], exceptions = [], keep = 
   const { fixed, flow } = rankCandidates(st, date, { unavailable, exceptions });
   const roster = keep ? keep.map((e) => ({ ...e })) : [];
   const seen = new Set(roster.map((e) => e.id).filter(Boolean));
-  for (const p of [...fixed, ...flow]) {
+  let count = roster.filter(present).length;                 // 결근자는 자리를 채운 것으로 보지 않는다
+  for (const p of keep ? [...fixed, ...flow] : spreadRest(st, date, [...fixed, ...flow], total, exceptions)) {
     if (seen.has(p.id)) continue;
-    if (roster.length >= total) break;
-    seen.add(p.id);
+    if (count >= total) break;
+    seen.add(p.id); count++;
     roster.push(entryOf(st, p, 'auto', exceptions));
   }
-  return { need: total, roster, shortage: Math.max(0, total - roster.length) };
+  return { need: total, roster, shortage: Math.max(0, total - count) };
 }
 const offSnapshot = (st, date) => offPeople(st, date).map((p) => ({ id: p.id, name: p.name }));
 
@@ -337,6 +382,7 @@ function writeAutoDay(st, date, need, stamp) {
 /* ---------- 날짜별 지표 ---------- */
 function conflictEntries(st, date, roster = st.days[date]?.roster || [], unavailable = st.days[date]?.unavailable || []) {
   return roster.filter((e) => {
+    if (!present(e)) return false;
     const p = e.id && personOf(st, e.id);
     return (p && p.active && offKind(p, date)) || unavailable.includes(e.id);
   });
@@ -346,11 +392,11 @@ const lockedEntries = (st, date, today) => (date < today ? [] : (st.days[date]?.
 function dayInfo(st, date, today) {
   const d = st.days[date];
   if (!d) return { date, exists: false, status: 'empty', volume: null, chuteRaw: null, chute: null, need: null, assigned: 0, shortage: 0, over: 0, conflicts: [], locked: [], counts: {} };
-  const assigned = d.roster.length, need = d.need;
+  const list = workers(d), assigned = list.length, need = d.need;
   const shortage = need == null ? 0 : Math.max(0, need - assigned);
   const conflicts = conflictEntries(st, date), locked = lockedEntries(st, date, today);
   const counts = {};
-  for (const e of d.roster) counts[e.type] = (counts[e.type] || 0) + 1;
+  for (const e of list) counts[e.type] = (counts[e.type] || 0) + 1;
   const status = conflicts.length ? 'conflict' : need == null && !assigned ? 'nostaff' : need > 0 && !assigned ? 'unassigned' : shortage ? 'short' : 'ok';
   return { date, exists: true, status, volume: d.volume, chuteRaw: d.chuteRaw, chute: d.chuteRaw == null ? null : scaled(d.chuteRaw), need, assigned, shortage, over: need == null ? 0 : Math.max(0, assigned - need), conflicts, locked, counts, mode: d.mode };
 }
@@ -379,7 +425,7 @@ function personStats(st, ym) {
   const end = ym + '-32', rows = new Map();
   const get = (id, name, type) => {
     const key = id || 'name:' + name;
-    if (!rows.has(key)) rows.set(key, { key, id, name, type, month: 0, total: 0, last: '', dates: [], active: false });
+    if (!rows.has(key)) rows.set(key, { key, id, name, type, month: 0, total: 0, last: '', dates: [], late: 0, absent: 0, active: false });
     return rows.get(key);
   };
   for (const p of activePeople(st)) get(p.id, p.name, p.type).active = true;
@@ -388,12 +434,15 @@ function personStats(st, ym) {
     for (const e of st.days[k].roster) {
       if (!k.startsWith(ym) && !rows.has(e.id || 'name:' + e.name)) continue;
       const r = get(e.id, e.name, e.type);
-      if (k.startsWith(ym)) { r.month++; r.dates.push(k); }
+      if (!k.startsWith(ym)) continue;
+      if (e.att === 'absent') { r.absent++; continue; }
+      if (e.att === 'late') r.late++;
+      r.month++; r.dates.push(k);
     }
   }
   for (const k of Object.keys(st.days).sort()) {
     if (k >= end) break;
-    for (const e of st.days[k].roster) { const r = rows.get(e.id || 'name:' + e.name); if (r) { r.total++; r.last = k; } }
+    for (const e of workers(st.days[k])) { const r = rows.get(e.id || 'name:' + e.name); if (r) { r.total++; r.last = k; } }
   }
   const dates = monthDates(ym);
   const list = [...rows.values()];
@@ -412,6 +461,8 @@ function personStats(st, ym) {
 
 /* ---------- 휴무·경고·삭제로 영향받는 배정 처리 ---------- */
 const assignedDates = (st, id, from) => Object.keys(st.days).filter((k) => k >= from && st.days[k].roster.some((e) => e.id === id)).sort();
+/** 아직 바꿀 수 있는 일정 (출근 체크를 마친 날은 기록이므로 뺀다) */
+const openDates = (st, id, from) => assignedDates(st, id, from).filter((k) => !st.days[k].roster.find((e) => e.id === id).att);
 /** mode: 'remove' 제외만, 'refill' 제외 후 빈자리만 자동 충원 */
 function releaseFrom(st, id, dates, mode, stamp) {
   const out = [];
@@ -419,30 +470,36 @@ function releaseFrom(st, id, dates, mode, stamp) {
     const day = st.days[date];
     if (!day) continue;
     const before = new Set(day.roster.map((e) => e.id));
-    day.roster = day.roster.filter((e) => e.id !== id);
+    day.roster = day.roster.filter((e) => e.id !== id || e.att);
     day.exceptions = day.exceptions.filter((x) => x.id !== id);
     if (mode === 'refill' && day.need != null) day.roster = autoAssign(st, date, { need: day.need, unavailable: day.unavailable, exceptions: day.exceptions.map((x) => x.id), keep: day.roster }).roster;
     day.offSnap = offSnapshot(st, date);
     day.savedAt = stamp;
-    out.push({ date, added: day.roster.filter((e) => !before.has(e.id)).map((e) => e.name), shortage: Math.max(0, (day.need || 0) - day.roster.length) });
+    out.push({ date, added: day.roster.filter((e) => !before.has(e.id)).map((e) => e.name), shortage: Math.max(0, (day.need || 0) - workers(day).length) });
   }
   return out;
 }
 
 /* ---------- 카카오톡 안내문 ---------- */
 function buildNotice(st, date, day, { body, style, target }) {
-  const groupsAll = [...TYPES, { ...NONE_TYPE, label: '구분 미기록', short: '미기록' }].map((t) => ({ t, list: day.roster.filter((e) => e.type === t.id) }));
+  const groupsAll = [...TYPES, { ...NONE_TYPE, label: '구분 미기록', short: '미기록' }].map((t) => ({ t, list: workers(day).filter((e) => e.type === t.id) }));
   const groups = target === 'all' ? groupsAll : groupsAll.filter((g) => g.t.id === target);
   const members = groups.flatMap((g) => g.list);
   const nameOf = (e) => (style === 1 ? e.name : kakaoOf((e.id && personOf(st, e.id)) || e));
   const roster = style === 2 ? '' : groups.filter((g) => g.list.length)
     .map((g) => (target === 'all' ? `${g.t.label} ${g.list.length}명\n` : '') + g.list.map(nameOf).join(style === 1 ? ', ' : '  ')).join('\n\n');
-  const need = day.need, assigned = day.roster.length;
+  const need = day.need, assigned = workers(day).length;
   const values = {
     날짜: date, 요일: WEEK[dow(date)], 구분: target === 'all' ? '전체' : typeInfo(target).label, 인원: String(members.length), 명단: roster,
     총물량: fmt(day.volume), 슈트물량: day.chuteRaw == null ? '—' : fmt(scaled(day.chuteRaw)), 필요인원: fmt(need), 배정인원: fmt(assigned), 부족인원: fmt(need == null ? null : Math.max(0, need - assigned)),
   };
   return body.replace(new RegExp(`\\{(${NOTICE_VARS.join('|')})\\}`, 'g'), (_, k) => values[k]).replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/** 한 사람의 근무일 안내문 */
+function buildPersonal(p, ym, dates, body) {
+  const v = { 이름: p.name, 표시명: kakaoOf(p), 월: `${+ym.slice(5)}월`, 근무일수: String(dates.length), 근무일: dates.map((k) => `${+k.slice(8)}일(${WEEK[dow(k)]})`).join(', ') };
+  return body.replace(new RegExp(`\\{(${PERSONAL_VARS.join('|')})\\}`, 'g'), (_, k) => v[k]).trim();
 }
 
 /* ---------- CSV ---------- */
@@ -644,6 +701,7 @@ function sanitizeState(src) {
       seen.add(key);
       const x = { id, name: str(e.name, LIMITS.name), type: TYPE_IDS.includes(e.type) ? e.type : 'none', src: e.src === 'manual' ? 'manual' : 'auto' };
       if (e.ex) x.ex = true;
+      if (ATT.some(([v]) => v === e.att)) x.att = e.att;
       out.roster.push(x);
     }
     out.unavailable = uniq((Array.isArray(d.unavailable) ? d.unavailable : []).filter((x) => ids.has(x)));
@@ -658,8 +716,8 @@ function sanitizeState(src) {
     st.warnings.push({ id: okId(w.id) ? w.id : newId('w'), personId: w.personId, date: isDate(w.date) ? w.date : '', reason: REASONS.includes(w.reason) ? w.reason : '기타', memo: str(w.memo, LIMITS.memo), createdAt: stamp(w.createdAt), canceledAt: stamp(w.canceledAt) });
   }
   for (const t of Array.isArray(src.trash) ? src.trash : []) if (isObj(t) && isDate(t.date)) { try { st.trash.push({ id: okId(t.id) ? t.id : newId('t'), date: t.date, at: stamp(t.at), day: cleanDay(t.date, t.day) }); } catch { /* 손상된 보관 항목은 버림 */ } }
-  if (isObj(src.notice)) { if (typeof src.notice.body === 'string' && src.notice.body.trim()) st.notice.body = src.notice.body.slice(0, 5000); if ([0, 1, 2].includes(src.notice.style)) st.notice.style = src.notice.style; }
-  if (isObj(src.settings)) { st.settings.centerName = str(src.settings.centerName, 40) || '물류센터'; st.settings.lastBackupAt = stamp(src.settings.lastBackupAt); const f = src.settings.flowRatio; if (isObj(f) && validRatio(f.shuttle) && validRatio(f.car)) st.settings.flowRatio = { shuttle: f.shuttle, car: f.car }; }
+  if (isObj(src.notice)) { if (typeof src.notice.body === 'string' && src.notice.body.trim()) st.notice.body = src.notice.body.slice(0, 5000); if ([0, 1, 2].includes(src.notice.style)) st.notice.style = src.notice.style; if (typeof src.notice.personal === 'string' && src.notice.personal.trim()) st.notice.personal = src.notice.personal.slice(0, 5000); }
+  if (isObj(src.settings)) { st.settings.centerName = str(src.settings.centerName, 40) || '물류센터'; st.settings.lastBackupAt = stamp(src.settings.lastBackupAt); const f = src.settings.flowRatio; if (isObj(f) && validRatio(f.shuttle) && validRatio(f.car)) st.settings.flowRatio = { shuttle: f.shuttle, car: f.car }; const k = src.settings.streak; if (isObj(k) && STREAK_CHOICES.includes(k.max)) st.settings.streak = { max: k.max, fixed: k.fixed === true }; }
   return { state: st, notes };
 }
 
@@ -1094,11 +1152,11 @@ function viewDashboard() {
   const assignedTotal = s.assigned, ps = personStats(state, ui.month).filter((r) => r.month > 0).sort((a, b) => b.month - a.month || a.name.localeCompare(b.name, 'ko')), pmax = ps.length ? ps[0].month : 1;
   const typeRows = [...TYPES, ...(s.counts.none ? [{ ...NONE_TYPE, label: '구분 미기록' }] : [])];
   return html`<div class="dash-grid">
-<section class="panel"><div class="panel-head"><h2>${tm ? '내일' : '오늘'}의 근무 <small>${dayLabel(k)}</small></h2>${seg('dash-day', [['0', '오늘'], ['1', '내일']], tm ? '1' : '0', '근무일 선택')}</div>
+<section class="panel"><div class="panel-head"><h2>${tm ? '내일' : '오늘'}의 근무 <small>${dayLabel(k)}</small></h2>${seg('dash-day', [['0', '오늘'], ['1', '내일']], tm ? '1' : '0', '근무일 선택')}</div>${t.exists && hasAtt(state.days[k]) && html`<p class="att-note">${attTag(state.days[k])}</p>`}
 <dl class="mini"><div><dt>총물량</dt><dd>${fmt(t.volume)}</dd></div><div><dt>슈트물량</dt><dd>${fmt(t.chute)}</dd></div><div><dt>필요</dt><dd>${fmt(t.need)}</dd></div><div><dt>배정</dt><dd>${t.exists ? t.assigned : '—'}</dd></div><div class="${t.shortage ? 'bad' : ''}"><dt>부족</dt><dd>${t.exists ? t.shortage : '—'}</dd></div></dl>
 ${t.exists ? rosterGroups(state.days[k].roster) : html`<p class="muted pad">${tm ? '내일' : '오늘'} 일정이 아직 없습니다.</p>`}
 <div class="line-row"><b>휴무</b><span>${off.length ? off.map((p) => p.name).join(', ') : '없음'}</span></div>
-<div class="row dash-act">${t.exists && t.assigned > 0 ? html`<button type="button" class="btn" data-act="open-day" data-date="${k}" data-tab="edit" data-key="today-open">명단 수정·대타</button><button type="button" class="btn primary" data-act="notice-open" data-date="${k}" data-key="today-notice">${icon('copy')}안내문 복사</button>` : html`<button type="button" class="btn primary" data-act="open-day" data-date="${k}" data-tab="edit" data-key="today-open">${t.exists ? '배정하기' : '일정 입력'}</button>`}</div></section>
+<div class="row dash-act">${t.exists && t.assigned > 0 ? html`<button type="button" class="btn" data-act="open-day" data-date="${k}" data-tab="edit" data-key="today-open">명단 수정·대타</button>${!tm && html`<button type="button" class="btn" data-act="att-open" data-date="${k}" data-key="today-att">출근 체크</button>`}<button type="button" class="btn primary" data-act="notice-open" data-date="${k}" data-key="today-notice">${icon('copy')}안내문 복사</button>` : html`<button type="button" class="btn primary" data-act="open-day" data-date="${k}" data-tab="edit" data-key="today-open">${t.exists ? '배정하기' : '일정 입력'}</button>`}</div></section>
 <section class="panel"><div class="panel-head"><h2>확인이 필요한 일정</h2></div>${checkList(s, locked)}</section></div>
 <dl class="kpis">
 ${kpi('월간 총물량', fmt(s.volume), '')}${kpi('월간 슈트물량', fmt(s.chute), '')}${kpi('일평균 물량', s.avg == null ? '—' : fmt(Math.round(s.avg)), s.volDays ? `입력 ${s.volDays}일` : '')}${kpi('총 필요 인원', fmt(s.need), '인일')}${kpi('총 배정 인원', fmt(s.assigned), '인일')}
@@ -1124,7 +1182,7 @@ function rosterGroups(roster, { edit = false } = {}) {
   const types = [...TYPES, ...(roster.some((e) => e.type === 'none') ? [{ ...NONE_TYPE, label: '구분 미기록' }] : [])];
   return html`<div class="groups">${types.map((t) => {
     const list = roster.filter((e) => e.type === t.id);
-    return html`<div class="group"><div class="group-h"><span class="type t-${t.id}"><i></i>${t.label}</span><b>${list.length}명</b></div><div class="names">${list.length ? list.map((e) => (edit ? edit(e) : html`<span>${e.name}${e.ex && html`<sup title="해당 날짜만 예외 승인">예외</sup>`}</span>`)) : html`<span class="muted">없음</span>`}</div></div>`;
+    return html`<div class="group"><div class="group-h"><span class="type t-${t.id}"><i></i>${t.label}</span><b>${list.filter(present).length}명</b></div><div class="names">${list.length ? list.map((e) => (edit ? edit(e) : html`<span>${e.name}${attMark(e)}${e.ex && html`<sup title="해당 날짜만 예외 승인">예외</sup>`}</span>`)) : html`<span class="muted">없음</span>`}</div></div>`;
   })}</div>`;
 }
 function checkList(s, locked) {
@@ -1200,7 +1258,7 @@ function makeDraft(date, tab) {
 }
 const draftNeed = () => parseNum(dayDraft.need, { max: LIMITS.need, int: true });
 const draftCtx = () => ({ unavailable: dayDraft.unavailable, exceptions: dayDraft.exceptions.map((x) => x.id) });
-const draftCount = () => { const n = draftNeed(), need = n == null || Number.isNaN(n) ? null : n, a = dayDraft.roster.length; return { need, assigned: a, short: need == null ? 0 : Math.max(0, need - a), over: need == null ? 0 : Math.max(0, a - need) }; };
+const draftCount = () => { const n = draftNeed(), need = n == null || Number.isNaN(n) ? null : n, a = workers(dayDraft).length; return { need, assigned: a, short: need == null ? 0 : Math.max(0, need - a), over: need == null ? 0 : Math.max(0, a - need) }; };
 /** 미설정 구분 직원이 있으면 유동 인원이 필요한 자동 배정을 막는다 (기존 규칙) */
 const hasUntyped = () => activePeople(state).some((p) => p.type === 'none');
 function runLive() {
@@ -1264,13 +1322,17 @@ function updateDay() {
   const absent = activePeople(state).filter((p) => x.unavailable.includes(p.id));
   const sum = html`<dl class="mini strip"><div><dt>총 필요</dt><dd>${fmt(c.need)}</dd></div><div class="${c.need != null && !c.short && !c.over ? 'ok' : ''}"><dt>배정</dt><dd>${c.assigned}</dd></div><div class="${c.short ? 'bad' : ''}"><dt>부족</dt><dd>${c.short}</dd></div><div><dt>휴무</dt><dd>${off.length}</dd></div><div><dt>출근 불가</dt><dd>${absent.length}</dd></div></dl>`;
   fill('dd-summary', sum);
-  const conf = conflictEntries(state, x.date, x.roster, x.unavailable), min = minNeed(state), hints = [];
+  const conf = conflictEntries(state, x.date, x.roster, x.unavailable), min = minNeed(state), hints = [], checked = hasAtt(x), limit = state.settings.streak.max;
+  const inIds = new Set(x.roster.map((e) => e.id)), ctx = draftCtx(), rest = limit ? activePeople(state).filter((p) => !inIds.has(p.id) && blockReason(state, p, x.date, ctx) === 'streak') : [];
+  const tired = limit ? x.roster.filter((e) => e.id && !e.att).map((e) => personOf(state, e.id)).filter((p) => p && overStreak(state, p, x.date)) : [];
   if (conf.length) hints.push(html`<div class="hint warn"><span><b>휴무 충돌</b> ${conf.map((e) => e.name).join(', ')}</span><button type="button" class="btn small" data-act="dd-drop-conflict">명단에서 제외</button></div>`);
   if (c.short && !x.live && !x.roster.length) hints.push(html`<div class="hint warn"><span>아직 배정된 인원이 없습니다. 아래 방법으로 채워 주세요.</span><div class="row"><button type="button" class="btn small primary" data-act="dd-reassign" data-key="hint-auto">자동으로 채우기</button><button type="button" class="btn small" data-act="dd-open-add">직접 고르기</button></div></div>`);
   else if (c.short && !x.live) hints.push(html`<div class="hint bad"><span>필요 인원보다 <b>${c.short}명 부족</b>합니다.</span><div class="row"><button type="button" class="btn small primary" data-act="dd-fill" data-key="hint-fill">자동으로 ${c.short}명 채우기</button><button type="button" class="btn small" data-act="dd-open-add">직접 고르기</button></div></div>`);
   else if (c.short) hints.push(html`<div class="hint bad"><span>배정 가능한 인원을 모두 넣어도 <b>${c.short}명 부족</b>합니다. 휴무자와 배정 제외자는 임의로 넣지 않습니다.</span></div>`);
   if (c.over && !x.live) hints.push(html`<div class="hint bad"><span>필요 인원보다 <b>${c.over}명 많습니다.</b> 명단에서 빼거나 필요 인원을 늘려 주세요.</span></div>`);
   if (x.live && c.need != null && c.need < min) hints.push(html`<div class="hint info"><span>등록된 고정인원 ${min}명이 총 필요 인원에 기본 포함되어 <b>${min}명</b>으로 저장됩니다.</span></div>`);
+  if (tired.length) hints.push(html`<div class="hint warn"><span><b>${limit}일 넘게 연속 근무</b> ${tired.map((p) => `${p.name}(${streakWith(state, p.id, x.date)}일째)`).join(', ')}</span></div>`);
+  if (rest.length) hints.push(html`<div class="hint info"><span><b>쉬는 차례</b> ${rest.map((p) => p.name).join(', ')} · 넣으면 연속 근무가 ${limit}일을 넘어 자동 배정에서 뺐습니다.</span></div>`);
   if (hasUntyped()) hints.push(html`<div class="hint warn"><span>근무 구분이 없는 직원은 자동 배정에서 빠집니다.</span></div>`);
   const past = lastWeek(x);
   if (past) hints.push(html`<div class="hint info"><span><b>${dayLabel(past.date)}</b> 값: 총물량 ${fmt(past.volume)} · 슈트 원물량 ${fmt(past.chuteRaw)} · 필요 ${fmt(past.need)}명</span><button type="button" class="btn small" data-act="dd-copy-week" data-key="dd-copy-week">같은 값 넣기</button></div>`);
@@ -1281,20 +1343,20 @@ function updateDay() {
   fill('dd-off', html`<p class="line-row"><b>휴무 ${off.length}명</b><span>${off.length ? off.map((p) => `${p.name}(${OFF_LABEL[offKind(p, x.date)]})`).join(', ') : '없음'}</span></p>`);
   const locked = activePeople(state).filter((p) => isLocked(state, p.id));
   fill('dd-exc', locked.length > 0 && html`<details class="fold" ${x.exceptions.length || $('dd-exc').querySelector('details[open]') ? new Safe('open') : ''}><summary><span class="bad">경고 3회 이상 ${locked.length}명</span><b>예외 승인 ${x.exceptions.length}명</b></summary><div class="fold-in"><p class="muted">승인하면 ${dayLabel(x.date)} 하루만 배정할 수 있고, 유동 인원 중 먼저 배정됩니다.</p>${locked.map((p) => { const ok = x.exceptions.some((e) => e.id === p.id), stop = offIds.includes(p.id) ? '휴무' : x.unavailable.includes(p.id) ? '출근 불가' : ''; return html`<div class="exc-row"><b>${p.name}</b>${typeTag(p.type)}<span class="bad">경고 ${warnCount(state, p.id)}회</span>${stop && !ok ? html`<span class="muted">${stop}</span>` : html`<button type="button" class="btn small ${ok ? 'on' : ''}" data-act="dd-exception" data-id="${p.id}">${ok ? '승인 해제' : '예외 승인'}</button>`}</div>`; })}</div></details>`);
-  fill('dd-tools', x.live ? html`<span class="tag ok">필요 인원에 맞춰 자동으로 짜는 중</span>` : html`<button type="button" class="btn small" data-act="dd-preview" data-key="dd-preview">자동 배정 미리보기</button><button type="button" class="btn small" data-act="dd-fill" data-key="dd-fill">부족분만 채우기</button><button type="button" class="btn small" data-act="dd-reassign" data-key="dd-reassign">자동 재배정</button>`);
+  fill('dd-tools', x.live ? html`<span class="tag ok">필요 인원에 맞춰 자동으로 짜는 중</span>` : checked ? html`<span class="tag muted">출근 체크한 명단</span><button type="button" class="btn small" data-act="dd-fill" data-key="dd-fill">부족분만 채우기</button>` : html`<button type="button" class="btn small" data-act="dd-preview" data-key="dd-preview">자동 배정 미리보기</button><button type="button" class="btn small" data-act="dd-fill" data-key="dd-fill">부족분만 채우기</button><button type="button" class="btn small" data-act="dd-reassign" data-key="dd-reassign">자동 재배정</button>`);
   $('dd-legend').textContent = x.roster.length ? '이름을 누르면 대타로 바꿀 수 있습니다. 이름 옆 숫자는 이 날짜를 포함한 이 달 출근일입니다.' : '';
   const mc = monthCounts(state, x.date);
   fill('dd-preview', x.preview && previewBox());
   const conflictIds = conf.map((e) => e.id);
-  fill('dd-roster', x.roster.length ? rosterGroups(x.roster, { edit: (e) => html`<span class="pill ${conflictIds.includes(e.id) ? 'conf' : ''}"><button type="button" class="who" data-act="dd-who" data-id="${e.id || ''}" data-who="${e.name}" data-key="who-${e.id || e.name}" title="대타 찾기" aria-label="${e.name} 대타 찾기">${e.name}${e.id && html`<small>${mc(e.id) + 1}</small>`}</button>${e.src === 'manual' && html`<sup>수동</sup>`}${e.ex && html`<sup>예외</sup>`}<button type="button" data-act="dd-remove" data-id="${e.id || ''}" data-name="${e.name}" aria-label="${e.name} 명단에서 빼기">${icon('x')}</button></span>` }) : html`<p class="muted pad">${c.need == null ? '필요 인원을 입력하면 배정 명단이 표시됩니다.' : '배정된 인원이 없습니다.'}</p>`);
+  fill('dd-roster', x.roster.length ? rosterGroups(x.roster, { edit: (e) => html`<span class="pill ${conflictIds.includes(e.id) ? 'conf' : ''}"><button type="button" class="who" data-act="dd-who" data-id="${e.id || ''}" data-who="${e.name}" data-key="who-${e.id || e.name}" title="대타 찾기" aria-label="${e.name} 대타 찾기">${e.name}${e.id && html`<small>${mc(e.id) + (present(e) ? 1 : 0)}</small>`}</button>${attMark(e)}${e.src === 'manual' && html`<sup>수동</sup>`}${e.ex && html`<sup>예외</sup>`}<button type="button" data-act="dd-remove" data-id="${e.id || ''}" data-name="${e.name}" aria-label="${e.name} 명단에서 빼기">${icon('x')}</button></span>` }) : html`<p class="muted pad">${c.need == null ? '필요 인원을 입력하면 배정 명단이 표시됩니다.' : '배정된 인원이 없습니다.'}</p>`);
   drawCands();
   drawDayList(c, off, absent, conf);
   fill('day-foot', x.tab === 'edit' ? html`${x.exists && html`<button type="button" class="btn danger-text" data-act="dd-delete">이 날짜 삭제</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close" data-key="dd-close">닫기</button><button type="button" class="btn" data-act="dd-save" data-next="1" data-key="dd-savenext">저장 후 다음 날짜</button><button type="button" class="btn primary" data-act="dd-save" data-key="dd-save">배정 저장</button>`
-    : html`<button type="button" class="btn" data-act="dd-print">${icon('print')}<span class="hide-mobile">인쇄</span></button><span class="grow"></span><button type="button" class="btn" data-act="modal-close" data-key="dd-close">닫기</button><button type="button" class="btn" data-act="day-tab" data-v="edit">명단 수정</button>${x.dirty || !x.exists ? html`<button type="button" class="btn primary" data-act="dd-save" data-key="dd-save">배정 저장</button>` : html`<button type="button" class="btn primary" data-act="notice-open" data-date="${x.date}">${icon('copy')}안내문 복사</button>`}`);
+    : html`<button type="button" class="btn" data-act="dd-print">${icon('print')}<span class="hide-mobile">인쇄</span></button><span class="grow"></span><button type="button" class="btn" data-act="modal-close" data-key="dd-close">닫기</button><button type="button" class="btn" data-act="day-tab" data-v="edit">명단 수정</button>${x.date <= today && x.exists && !x.dirty && x.roster.length > 0 && html`<button type="button" class="btn" data-act="att-open" data-date="${x.date}" data-key="dd-att">출근 체크</button>`}${x.dirty || !x.exists ? html`<button type="button" class="btn primary" data-act="dd-save" data-key="dd-save">배정 저장</button>` : html`<button type="button" class="btn primary" data-act="notice-open" data-date="${x.date}">${icon('copy')}안내문 복사</button>`}`);
 }
 function drawDayList(c, off, absent, conf) {
   const x = dayDraft, vol = parseNum(x.volume), raw = parseNum(x.chuteRaw);
-  fill('day-list', html`<div class="list-top"><span class="tag ${x.dirty || !x.exists ? 'warn' : 'ok'}">${x.dirty || !x.exists ? '저장 전 미리보기' : '저장된 명단'}</span><span class="muted">${x.roster.length ? (x.mode === 'manual' ? '수동 수정됨' : '자동 배정') : ''}</span></div>
+  fill('day-list', html`<div class="list-top"><span class="tag ${x.dirty || !x.exists ? 'warn' : 'ok'}">${x.dirty || !x.exists ? '저장 전 미리보기' : '저장된 명단'}</span><span class="muted">${x.roster.length ? (x.mode === 'manual' ? '수동 수정됨' : '자동 배정') : ''}</span>${attTag(x)}</div>
 <dl class="mini strip"><div><dt>총 필요 인원</dt><dd>${fmt(c.need)}</dd></div><div class="${c.need != null && !c.short ? 'ok' : ''}"><dt>실제 배정</dt><dd>${c.assigned}</dd></div><div class="${c.short ? 'bad' : ''}"><dt>부족 인원</dt><dd>${c.short}</dd></div><div><dt>총물량</dt><dd>${Number.isNaN(vol) ? '—' : fmt(vol)}</dd></div><div><dt>슈트물량</dt><dd>${raw == null || Number.isNaN(raw) ? '—' : fmt(scaled(raw))}</dd></div></dl>
 ${conf.length > 0 && html`<div class="hint warn"><span><b>휴무 충돌</b> ${conf.map((e) => e.name).join(', ')}</span></div>`}${rosterGroups(x.roster)}
 <p class="line-row"><b>휴무자 ${off.length}명</b><span>${off.map((p) => p.name).join(', ') || '없음'}</span></p><p class="line-row"><b>출근 불가 ${absent.length}명</b><span>${absent.map((p) => p.name).join(', ') || '없음'}</span></p>`);
@@ -1358,6 +1420,7 @@ const sameEntry = (e) => (swap.id ? e.id === swap.id : !e.id && e.name === swap.
 on('dd-who', (el) => {
   const x = dayDraft; swap = { id: el.dataset.id || null, name: el.dataset.who };
   const e = x.roster.find(sameEntry); if (!e) return;
+  if (!present(e)) { toast(`${e.name} 님은 결근으로 기록되어 있습니다. 빈자리는 '부족분만 채우기'로 채우세요`); return; }
   openModal({ id: 'swap', title: html`${e.name} 대신 누가 나오나요?`, onClose: () => { swap = null; },
     body: html`<p class="line-row">${typeTag(e.type)}<span>${dayLabel(x.date)} 배정${e.id ? ` · 이 달 ${monthCounts(state, x.date)(e.id) + 1}일째` : ''}</span></p>${e.id && html`<label class="check"><input type="checkbox" id="swap-off" checked><span>${e.name} 님을 이 날짜 <b>출근 불가</b>로 표시</span></label><p class="muted">표시해 두면 다시 자동 배정해도 이 날짜에는 들어가지 않습니다.</p>`}
 <input type="search" id="swap-q" data-in="swap-q" placeholder="이름 검색" aria-label="대타 검색"><div id="swap-list" class="cands" data-scroll="swap"></div>`,
@@ -1367,7 +1430,7 @@ on('dd-who', (el) => {
 onInput('swap-q', () => drawSwap());
 function drawSwap() {
   const q = $('swap-q').value.trim(), all = candidates(dayDraft).filter((c) => !c.b), first = all[0], list = all.filter((c) => c.p.name.includes(q));
-  fill('swap-list', list.length ? list.map((c) => html`<div class="cand"><b>${c.p.name}</b>${typeTag(c.p.type)}${c === first && html`<span class="tag ok">추천</span>`}<small>${candNote(c.p, c.h, c.m)}</small><button type="button" class="btn small ${c === first ? 'primary' : ''}" data-act="swap-to" data-id="${c.p.id}" data-key="sw-${c.p.id}">교체</button></div>`) : html`<p class="muted pad">${all.length ? '검색 결과가 없습니다.' : '대신 나올 수 있는 직원이 없습니다. 휴무자나 배정 제외자는 배정 화면의 직원 직접 추가에서 고를 수 있습니다.'}</p>`);
+  fill('swap-list', list.length ? list.map((c) => html`<div class="cand"><b>${c.p.name}</b>${typeTag(c.p.type)}${c === first && html`<span class="tag ok">추천</span>`}<small>${candNote(c.p, c.h, c.m)}</small><button type="button" class="btn small ${c === first ? 'primary' : ''}" data-act="swap-to" data-id="${c.p.id}" data-key="sw-${c.p.id}">교체</button></div>`) : html`<p class="muted pad">${all.length ? '검색 결과가 없습니다.' : '대신 나올 수 있는 직원이 없습니다. 휴무자, 배정 제외자, 쉬는 차례인 직원은 배정 화면의 직원 직접 추가에서 고를 수 있습니다.'}</p>`);
 }
 async function finishSwap(p) {
   const x = dayDraft, s = swap, off = s.id && $('swap-off').checked, i = x.roster.findIndex(sameEntry); if (i < 0) return;
@@ -1405,6 +1468,7 @@ on('dd-add', async (el) => {
   if (c.need != null && c.assigned >= c.need) { toast(`필요 인원 ${c.need}명이 모두 찼습니다. 먼저 한 명을 빼거나 필요 인원을 늘리세요`, 'bad'); return; }
   if (why === 'warn' && !(await approveException(p))) return;
   if (why === 'off' && !(await ask('휴무자 배정', `${p.name} 님은 이 날짜가 ${OFF_LABEL[offKind(p, x.date)]}입니다.\n그래도 배정하면 '휴무 충돌'로 표시됩니다.`, [{ label: '충돌 표시하고 배정', value: true, kind: 'danger' }]))) return;
+  if (why === 'streak' && !(await ask('연속 근무 확인', `${p.name} 님을 넣으면 ${streakWith(state, p.id, x.date)}일 연속 근무가 됩니다. (제한 ${state.settings.streak.max}일)\n그래도 배정할까요?`, [{ label: '그래도 배정', value: true, kind: 'danger' }]))) return;
   if (isLocked(state, p.id) && !x.exceptions.some((e) => e.id === p.id) && !(await approveException(p))) return;
   x.live = false; x.mode = 'manual'; x.rosterTouched = true;
   x.roster.push(entryOf(state, p, 'manual', x.exceptions.map((e) => e.id))); touch(); updateDay();
@@ -1450,7 +1514,8 @@ on('dd-save', async (el) => {
   if (volume == null && chuteRaw == null && need == null && !x.roster.length) { toast('입력된 내용이 없습니다', 'bad'); return; }
   if (x.live) { runLive(); if (need != null) need = Math.max(need, minNeed(state)); if (x.roster.length === 0 && need) x.mode = 'auto'; }
   const old = state.days[x.date];
-  if (need != null && x.roster.length > need) { toast(`명단이 필요 인원보다 ${x.roster.length - need}명 많습니다. 명단이나 필요 인원을 조정하세요`, 'bad'); dayDraft.tab = 'edit'; showDayTab(); updateDay(); return; }
+  const heads = workers(x).length;
+  if (need != null && heads > need) { toast(`명단이 필요 인원보다 ${heads - need}명 많습니다. 명단이나 필요 인원을 조정하세요`, 'bad'); dayDraft.tab = 'edit'; showDayTab(); updateDay(); return; }
   if (need == null && x.roster.length) { toast('총 필요 인원을 입력하세요', 'bad'); dayDraft.tab = 'edit'; showDayTab(); updateDay(); $('dd-need').focus(); return; }
   if (x.date < today && old && old.roster.length && x.rosterTouched && !(await ask('지난 근무 이력 수정', `${dayLabel(x.date)}은 이미 지난 날짜입니다. 저장된 근무 이력을 바꿀까요?`, [{ label: '이력 수정', value: true, kind: 'danger' }]))) return;
   const names = conflictEntries(state, x.date, x.roster, x.unavailable).map((e) => e.name);
@@ -1461,12 +1526,84 @@ on('dd-save', async (el) => {
     st.days[x.date] = { volume, chuteRaw, need, unavailable: [...x.unavailable], roster: clone(roster), mode: x.mode, exceptions: clone(x.exceptions), offSnap: rosterChanged ? offSnapshot(st, x.date) : old.offSnap, savedAt: new Date().toISOString() };
   });
   x.dirty = false;
-  const short = need == null ? 0 : Math.max(0, need - roster.length);
+  const short = need == null ? 0 : Math.max(0, need - heads);
   if (ok) toast(`${dayLabel(x.date)} 저장 완료${short ? ` · ${short}명 부족` : ''}`, short ? '' : 'ok');
   dayDraft = next ? makeDraft(addDays(x.date, 1), 'edit') : makeDraft(x.date, 'list');
   runLive(); drawDay(); $(next ? 'dd-volume' : 'day-tab-list').focus();
 });
 on('dd-print', () => { const x = dayDraft; if (x.dirty || !x.exists) { toast('저장한 뒤 인쇄할 수 있습니다', 'bad'); return; } printDoc(dayPrint(x.date), false); });
+
+/* ---------- 출근 체크 ---------- */
+const attMark = (e) => (e.att === 'late' || e.att === 'absent') && html`<sup class="${e.att === 'absent' ? 'bad' : 'warn'}">${e.att === 'absent' ? '결근' : '지각'}</sup>`;
+const attCount = (d, v) => d.roster.filter((e) => e.att === v).length;
+const attTag = (d) => hasAtt(d) && html`<span class="tag ${attCount(d, 'absent') ? 'bad' : 'ok'}">출근 체크 완료${attCount(d, 'late') ? ` · 지각 ${attCount(d, 'late')}` : ''}${attCount(d, 'absent') ? ` · 결근 ${attCount(d, 'absent')}` : ''}</span>`;
+let attUi = null;
+const attKey = (e) => e.id || 'name:' + e.name;
+on('att-open', (el) => {
+  const date = el.dataset.date, d = state.days[date]; if (!d || !d.roster.length || date > today) return;
+  attUi = { date, had: hasAtt(d), dirty: false, marks: Object.fromEntries(d.roster.map((e) => [attKey(e), e.att || 'ok'])) };
+  openModal({ id: 'attend', title: `출근 체크 · ${dayLabel(date)}`, body: '', foot: html`${attUi.had && html`<button type="button" class="btn danger-text" data-act="att-clear">체크 지우기</button>`}<span class="grow"></span><button type="button" class="btn" data-act="modal-close">닫기</button><button type="button" class="btn primary" data-act="att-save" data-key="att-save">출근 체크 저장</button>`,
+    beforeClose: async () => !attUi.dirty || Boolean(await ask('저장하지 않은 변경이 있어요', '출근 체크를 저장하지 않고 나갈까요?', [{ label: '저장하지 않고 나가기', value: true, kind: 'danger' }])), onClose: () => { attUi = null; } });
+  drawAttend();
+});
+function drawAttend() {
+  const list = state.days[attUi.date].roster, n = (v) => list.filter((e) => attUi.marks[attKey(e)] === v).length;
+  fill('attend-body', html`<p class="help">모두 출근으로 표시되어 있습니다. <b>지각·결근한 사람만</b> 바꾸고 저장하세요.</p><dl class="mini strip">${ATT.map(([v, l]) => html`<div class="${v === 'absent' && n(v) ? 'bad' : ''}"><dt>${l}</dt><dd>${n(v)}</dd></div>`)}</dl>
+<div class="att-list">${[...list].sort((a, b) => (TYPE_IDS.indexOf(a.type) + 9) % 9 - (TYPE_IDS.indexOf(b.type) + 9) % 9).map((e) => html`<div class="att-row"><b>${e.name}</b>${typeTag(e.type)}<div class="seg" role="group" aria-label="${e.name} 출근 상태">${ATT.map(([v, l]) => { const o = attUi.marks[attKey(e)] === v; return html`<button type="button" class="${o ? 'on ' + v : ''}" data-act="att-set" data-id="${attKey(e)}" data-v="${v}" data-key="att-${attKey(e)}-${v}" aria-pressed="${String(o)}">${l}</button>`; })}</div></div>`)}</div>
+<p class="muted">결근한 날은 출근일에서 빠져 다음 배정 순번이 앞당겨집니다. 경고는 자동으로 붙지 않으니 필요하면 경고 관리에서 등록하세요.</p>`);
+}
+on('att-set', (el) => { attUi.marks[el.dataset.id] = el.dataset.v; attUi.dirty = true; drawAttend(); });
+on('att-clear', async () => {
+  const { date } = attUi; if (!(await ask('출근 체크 지우기', `${dayLabel(date)}의 출근·지각·결근 표시를 모두 지울까요? 명단은 그대로 둡니다.`, [{ label: '지우기', value: true, kind: 'danger' }]))) return;
+  if (!commit(`${dayLabel(date)} 출근 체크 지우기`, (st) => st.days[date].roster.forEach((e) => { delete e.att; }))) return;
+  await closeModal('attend', true); refreshOpenDay(); toast('출근 체크를 지웠습니다');
+});
+on('att-save', async () => {
+  const { date, marks } = attUi;
+  if (!commit(`${dayLabel(date)} 출근 체크`, (st) => st.days[date].roster.forEach((e) => { e.att = marks[attKey(e)] || 'ok'; }))) return;
+  await closeModal('attend', true); refreshOpenDay();
+  const d = state.days[date], gone = attCount(d, 'absent'), late = attCount(d, 'late'), short = d.need == null ? 0 : Math.max(0, d.need - workers(d).length);
+  toast(`출근 체크 저장 완료${late ? ` · 지각 ${late}명` : ''}${gone ? ` · 결근 ${gone}명` : ''}`, 'ok');
+  if (date !== today || !gone || !short) return;
+  const r = autoAssign(state, date, { need: d.need, unavailable: d.unavailable, exceptions: d.exceptions.map((x) => x.id), keep: d.roster }), add = r.roster.slice(d.roster.length);
+  if (!add.length) { await tell('빈자리가 있습니다', `결근으로 ${short}명이 부족하지만 대신 나올 수 있는 직원이 없습니다.`); return; }
+  if (!(await ask('빈자리를 채울까요?', `결근으로 ${short}명이 부족합니다.\n다음 순번: ${add.map((e) => e.name).join(', ')}`, [{ label: `${add.length}명 넣기`, value: true, kind: 'primary' }]))) return;
+  commit(`${dayLabel(date)} 결근 대타`, (st) => { st.days[date].roster = r.roster; st.days[date].savedAt = new Date().toISOString(); }); refreshOpenDay(); toast(`${add.map((e) => e.name).join(', ')} 추가`, 'ok');
+});
+
+/* ---------- 개인별 근무일 안내문 ---------- */
+let psUi = null;
+const psPeople = () => { const all = personStats(state, ui.month).filter((r) => r.id && r.active); return all.map((r) => ({ p: personOf(state, r.id), dates: r.dates.filter((k) => !psUi.rest || k >= today) })).filter((x) => x.dates.length).sort((a, b) => TYPE_IDS.indexOf(a.p.type) - TYPE_IDS.indexOf(b.p.type) || a.p.name.localeCompare(b.p.name, 'ko')); };
+on('ps-open', (el) => {
+  psUi = { pid: el.dataset.id || null, rest: ui.month === today.slice(0, 7), done: new Set(), tpl: state.notice.personal };
+  if (!psPeople().length) psUi.rest = false;
+  if (!psPeople().length) { psUi = null; toast('이 달에 배정된 직원이 없습니다', 'bad'); return; }
+  openModal({ id: 'personal', title: `개인별 근무일 안내문 · ${monthLabel(ui.month)}`, onClose: () => { psUi = null; },
+    body: html`<div id="ps-top"></div><label class="sr" for="ps-text">개인 안내문</label><textarea id="ps-text" rows="8"></textarea><p class="muted">여기서 고친 내용은 이번 복사에만 적용됩니다.</p>
+<details class="fold"><summary><span>기본 문구 바꾸기</span><b>모든 직원 공통</b></summary><div class="fold-in"><p class="muted">쓸 수 있는 변수: ${PERSONAL_VARS.map((v) => `{${v}}`).join(' ')}</p><label class="sr" for="ps-tpl">개인 안내문 기본 문구</label><textarea id="ps-tpl" data-in="ps-tpl" rows="7" maxlength="5000">${psUi.tpl}</textarea><div class="row end"><button type="button" class="btn small" data-act="ps-tpl-reset">처음 문구로</button><button type="button" class="btn small primary" data-act="ps-tpl-save">문구 저장</button></div></div></details>`,
+    foot: html`<button type="button" class="btn" data-act="modal-close">닫기</button><span class="grow"></span><button type="button" class="btn" data-act="ps-copy">${icon('copy')}복사</button><button type="button" class="btn primary" data-act="ps-copy" data-next="1" data-key="ps-next">복사하고 다음 사람</button>` });
+  drawPersonal();
+});
+function drawPersonal() {
+  const list = psPeople(); let i = list.findIndex((x) => x.p.id === psUi.pid); if (i < 0) { i = 0; psUi.pid = list.length ? list[0].p.id : null; }
+  fill('ps-top', html`${ui.month === today.slice(0, 7) && seg('ps-range', [['1', '오늘부터'], ['0', '한 달 전체']], psUi.rest ? '1' : '0', '안내 기간')}
+<div class="ps-nav"><button type="button" class="icon-btn" data-act="ps-step" data-n="-1" aria-label="이전 사람" ${i > 0 ? '' : new Safe('disabled')}>${icon('left')}</button><select id="ps-who" data-change="ps-who" aria-label="직원 선택">${list.map((x) => html`<option value="${x.p.id}" ${x.p.id === psUi.pid ? new Safe('selected') : ''}>${psUi.done.has(x.p.id) ? '✓ ' : ''}${x.p.name} (${typeInfo(x.p.type).short}, ${x.dates.length}일)</option>`)}</select><button type="button" class="icon-btn" data-act="ps-step" data-n="1" aria-label="다음 사람" ${i < list.length - 1 ? '' : new Safe('disabled')}>${icon('right')}</button><span class="muted">복사함 ${list.filter((x) => psUi.done.has(x.p.id)).length} / ${list.length}명</span></div>`);
+  $('ps-text').value = list.length ? buildPersonal(list[i].p, ui.month, list[i].dates, psUi.tpl) : '이 기간에 배정된 직원이 없습니다.';
+}
+const psStep = (n) => { const l = psPeople(), i = l.findIndex((x) => x.p.id === psUi.pid) + n; if (l[i]) { psUi.pid = l[i].p.id; return true; } return false; };
+on('ps-range', (el) => { psUi.rest = el.dataset.v === '1'; drawPersonal(); });
+on('ps-step', (el) => { psStep(+el.dataset.n); drawPersonal(); });
+onInput('ps-who', (el) => { psUi.pid = el.value; drawPersonal(); });
+onInput('ps-tpl', (el) => { psUi.tpl = el.value; drawPersonal(); });
+on('ps-tpl-reset', () => { psUi.tpl = PERSONAL_TEMPLATE; $('ps-tpl').value = psUi.tpl; drawPersonal(); });
+on('ps-tpl-save', () => { const v = psUi.tpl.trim(); if (!v) { toast('문구를 입력하세요', 'bad'); return; } if (commit('개인 안내문 문구 저장', (st) => { st.notice.personal = v; })) toast('기본 문구를 저장했습니다', 'ok'); });
+on('ps-copy', async (el) => {
+  if (!psUi.pid) return;
+  if (!(await copyText($('ps-text').value))) { toast('자동 복사가 막혀 있어요. 선택된 글을 직접 복사하세요', 'bad'); $('ps-text').focus(); $('ps-text').select(); return; }
+  const name = personOf(state, psUi.pid).name; psUi.done.add(psUi.pid);
+  const more = el.dataset.next === '1' && psStep(1); drawPersonal();
+  toast(`${name} 님 안내문을 복사했습니다${el.dataset.next === '1' && !more ? ' · 마지막 직원입니다' : ''}`, 'ok');
+});
 
 /* ---------- 안내문 복사 ---------- */
 let noticeUi = null;
@@ -1557,7 +1694,7 @@ function viewPeople() {
   const tabs = [['all', `전체 ${all.length}`], ...TYPES.map((t) => [t.id, `${t.short} ${all.filter((p) => p.type === t.id).length}`]), ...(none ? [['none', `미설정 ${all.filter((p) => p.type === 'none').length}`]] : []), ...(gone.length ? [['gone', `삭제된 인원 ${gone.length}`]] : [])];
   if (!tabs.some(([v]) => v === ui.people.tab)) ui.people.tab = 'all';
   return html`<div class="toolbar">${seg('people-tab', tabs, ui.people.tab, '근무 구분')}<div class="row"><button type="button" class="btn" data-act="bulk-open">${icon('grid')}일괄 등록</button><button type="button" class="btn primary" data-act="person-new">${icon('plus')}인원 추가</button></div></div>
-<div class="toolbar"><div class="row filters"><input type="search" id="pp-q" data-in="people-q" placeholder="이름, 표시명, 전화번호 검색" aria-label="인원 검색" value="${ui.people.q}"><select id="pp-f" data-change="people-filter" aria-label="조건 필터">${[['all', '모든 조건'], ['locked', '경고로 배정 제외'], ['warned', '경고 있음'], ['weekly', '고정휴무 있음'], ['offtoday', '오늘 휴무']].map(([v, l]) => html`<option value="${v}" ${v === ui.people.filter ? new Safe('selected') : ''}>${l}</option>`)}</select></div><p class="muted">배정 순서: 고정 → 셔틀·자차(${ratioEven(state) ? '이 달 출근일이 적은 사람부터, 같으면 셔틀 먼저' : `1명당 출근일 비율 ${ratioText(state)}`}) → 가용(마지막)</p></div>
+<div class="toolbar"><div class="row filters"><input type="search" id="pp-q" data-in="people-q" placeholder="이름, 표시명, 전화번호 검색" aria-label="인원 검색" value="${ui.people.q}"><select id="pp-f" data-change="people-filter" aria-label="조건 필터">${[['all', '모든 조건'], ['locked', '경고로 배정 제외'], ['warned', '경고 있음'], ['weekly', '고정휴무 있음'], ['offtoday', '오늘 휴무']].map(([v, l]) => html`<option value="${v}" ${v === ui.people.filter ? new Safe('selected') : ''}>${l}</option>`)}</select></div><p class="muted">배정 순서: 고정 → 셔틀·자차(${ratioEven(state) ? '이 달 출근일이 적은 사람부터, 같으면 셔틀 먼저' : `1명당 출근일 비율 ${ratioText(state)}`}) → 가용(마지막)${state.settings.streak.max ? ` · 최대 ${state.settings.streak.max}일 연속` : ''}</p></div>
 <div class="table-wrap" data-scroll="people" id="people-table">${peopleTable()}</div>`;
 }
 function peopleTable() {
@@ -1618,7 +1755,7 @@ on('person-save', async (el) => {
     await closeModal('person', true); render(); if (el.dataset.again) personModal(null);
     return;
   }
-  let scope = 'none'; const future = assignedDates(state, pid, today), every = assignedDates(state, pid, '');
+  let scope = 'none'; const future = openDates(state, pid, today), every = assignedDates(state, pid, '');
   const renamed = old.name !== f.name, retyped = old.type !== f.type;
   if ((renamed && every.length) || (retyped && future.length)) {
     scope = await ask('저장된 명단에도 반영할까요?', `${renamed ? `이름: ${old.name} → ${f.name}\n` : ''}${retyped ? `구분: ${typeInfo(old.type).label} → ${typeInfo(f.type).label}\n` : ''}기본적으로 지난 근무 이력은 당시 기록 그대로 둡니다.`,
@@ -1648,7 +1785,7 @@ function addPerson(st, f, link) {
   st.people.push(old); return old;
 }
 on('person-delete', async (el) => {
-  const p = personOf(state, el.dataset.id), future = assignedDates(state, p.id, today);
+  const p = personOf(state, el.dataset.id), future = openDates(state, p.id, today);
   const msg = `${p.name} 님을 명단에서 삭제할까요?\n지난 근무 이력과 경고 이력은 보존되며 '삭제된 인원' 탭에서 복원할 수 있습니다.${future.length ? `\n\n오늘 이후 ${future.length}일에 배정되어 있습니다: ${future.map(dayLabel).join(', ')}` : ''}`;
   const mode = await ask('직원 삭제', msg, future.length ? [{ label: '예정 배정 유지', value: 'keep' }, { label: '명단에서 제외만', value: 'remove' }, { label: '삭제 후 빈자리 자동 충원', value: 'refill', kind: 'danger' }] : [{ label: '삭제', value: 'keep', kind: 'danger' }]);
   if (!mode) return;
@@ -1795,7 +1932,7 @@ on('offw-toggle', (el) => {
 on('offw-reset', () => { ui.off.weekly = {}; render(); });
 on('offw-save', async () => {
   const w = ui.off.weekly, hit = [];
-  for (const p of activePeople(state)) if (w[p.id]) for (const k of assignedDates(state, p.id, today)) if (w[p.id].includes(dow(k)) && !p.workDates.includes(k) && !offKind(p, k)) hit.push(`${p.name} ${dayLabel(k)}`);
+  for (const p of activePeople(state)) if (w[p.id]) for (const k of openDates(state, p.id, today)) if (w[p.id].includes(dow(k)) && !p.workDates.includes(k) && !offKind(p, k)) hit.push(`${p.name} ${dayLabel(k)}`);
   if (hit.length && !(await ask('이미 배정된 날짜와 겹칩니다', `${hit.slice(0, 12).join(', ')}${hit.length > 12 ? ` 외 ${hit.length - 12}건` : ''}\n명단은 그대로 두고 휴무 충돌로 표시합니다. 충돌한 날짜는 달력에서 다시 배정할 수 있습니다.`, [{ label: '충돌 표시하고 저장', value: true, kind: 'primary' }]))) return;
   ui.off.weekly = {};
   commit('고정휴무 변경', (st) => { for (const p of st.people) if (w[p.id]) p.offRules = [...p.offRules.filter((r) => r.from < today), { from: today, days: w[p.id] }]; }); toast('고정휴무를 저장했습니다', 'ok');
@@ -1830,23 +1967,25 @@ function loadBatch() {
 }
 /* 셔틀:자차 출근일 비율 */
 const RATIO_PRESETS = [['1', '1', '똑같이 1:1'], ['1.2', '1', '셔틀 조금 더 1.2:1'], ['1.5', '1', '셔틀 더 1.5:1'], ['2', '1', '셔틀 2배 2:1']];
-const ratioNow = () => ({ shuttle: String(state.settings.flowRatio.shuttle), car: String(state.settings.flowRatio.car) });
+const ratioNow = () => ({ shuttle: String(state.settings.flowRatio.shuttle), car: String(state.settings.flowRatio.car), max: state.settings.streak.max, fixed: state.settings.streak.fixed });
 const ratioView = () => ui.ratio || ratioNow();
 function ratioParse() {
   const v = ratioView(), n = (x) => (/^\d{1,2}(\.\d{1,2})?$/.test(x.trim()) ? +x : NaN), f = { shuttle: n(v.shuttle), car: n(v.car) };
   return validRatio(f.shuttle) && validRatio(f.car) ? f : null;
 }
-const ratioDirty = () => { const f = ratioParse(), c = state.settings.flowRatio; return !f || f.shuttle !== c.shuttle || f.car !== c.car; };
-const ratioPanel = () => { const v = ratioView(); return html`<section class="panel ratio"><div class="panel-head"><h2>셔틀 : 자차 출근일 비율 <small>1명당 출근일 기준</small></h2></div>
-<div class="row ratio-row"><label class="inline">셔틀 <input id="ratio-shuttle" data-in="ratio" data-c="shuttle" inputmode="decimal" maxlength="5" autocomplete="off" value="${v.shuttle}"></label><b>:</b><label class="inline">자차 <input id="ratio-car" data-in="ratio" data-c="car" inputmode="decimal" maxlength="5" autocomplete="off" value="${v.car}"></label><button type="button" class="btn" data-act="ratio-save" data-key="ratio-save">비율 저장</button></div>
-<div class="row ratio-row">${RATIO_PRESETS.map(([a, b, t]) => html`<button type="button" class="chip" data-act="ratio-preset" data-s="${a}" data-v="${b}" data-key="ratio-${a}-${b}" aria-pressed="false">${t}</button>`)}</div><p id="ratio-msg" class="help" role="status"></p></section>`; };
+const ratioDirty = () => { const f = ratioParse(), c = state.settings.flowRatio; const v = ratioView(), k = state.settings.streak; return !f || f.shuttle !== c.shuttle || f.car !== c.car || v.max !== k.max || v.fixed !== k.fixed; };
+const streakOf = () => { const v = ratioView(); return { max: v.max, fixed: v.fixed }; };
+const ratioPanel = () => { const v = ratioView(); return html`<section class="panel ratio"><div class="panel-head"><h2>자동 배정 규칙</h2><button type="button" class="btn" data-act="ratio-save" data-key="ratio-save">규칙 저장</button></div>
+<div class="row ratio-row"><span class="rule">셔틀 : 자차 출근일 비율<small>1명당 출근일</small></span><label class="inline">셔틀 <input id="ratio-shuttle" data-in="ratio" data-c="shuttle" inputmode="decimal" maxlength="5" autocomplete="off" value="${v.shuttle}"></label><b>:</b><label class="inline">자차 <input id="ratio-car" data-in="ratio" data-c="car" inputmode="decimal" maxlength="5" autocomplete="off" value="${v.car}"></label>${RATIO_PRESETS.map(([a, b, t]) => html`<button type="button" class="chip" data-act="ratio-preset" data-s="${a}" data-v="${b}" data-key="ratio-${a}-${b}" aria-pressed="false">${t}</button>`)}</div>
+<div class="row ratio-row"><span class="rule">연속 근무 제한</span><select id="streak-max" data-change="streak" aria-label="연속 근무 제한">${STREAK_CHOICES.map((n) => html`<option value="${n}" ${n === v.max ? new Safe('selected') : ''}>${n ? `최대 ${n}일 연속` : '제한 없음'}</option>`)}</select><label class="check"><input type="checkbox" id="streak-fixed" data-change="streak" ${v.fixed ? new Safe('checked') : ''}>고정인원에게도 적용</label><small class="muted">한꺼번에 쉬지 않도록 미리 나눠서 쉬게 배정합니다.</small></div><p id="ratio-msg" class="help" role="status"></p></section>`; };
 /** 이 비율로 이 달을 다시 배정했을 때의 1명당 평균 출근일 (저장하지 않는 계산) */
 function ratioForecast(ratio, vals) {
-  const sim = { ...state, settings: { ...state.settings, flowRatio: ratio }, days: { ...state.days } };
-  const targets = vals.filter((v) => v.need != null && !Number.isNaN(v.need) && (v.date >= today || ui.batch.past || !(state.days[v.date] && state.days[v.date].roster.length)));
+  const sim = { ...state, settings: { ...state.settings, flowRatio: ratio, streak: streakOf() }, days: { ...state.days } };
+  let short = 0;
+  const targets = vals.filter((v) => v.need != null && !Number.isNaN(v.need) && (v.date >= today || ui.batch.past || !(state.days[v.date] && state.days[v.date].roster.length)) && !hasAtt(state.days[v.date]));
   for (const v of targets) delete sim.days[v.date];
-  for (const v of targets) { const d = state.days[v.date], r = autoAssign(sim, v.date, { need: v.need, unavailable: d ? d.unavailable : [] }); sim.days[v.date] = { ...blankDay(), need: r.need, roster: r.roster }; }
-  return { n: targets.length, before: flowAverages(state), after: flowAverages(sim) };
+  for (const v of targets) { const d = state.days[v.date], r = autoAssign(sim, v.date, { need: v.need, unavailable: d ? d.unavailable : [] }); if (r.shortage) short++; sim.days[v.date] = { ...blankDay(), need: r.need, roster: r.roster }; }
+  return { n: targets.length, short, before: flowAverages(state), after: flowAverages(sim) };
 }
 function flowAverages(st) {
   const c = monthCounts(st, ui.month + '-00'), avg = (t) => { const g = activePeople(st).filter((p) => p.type === t && !isLocked(st, p.id)); return g.length ? g.reduce((a, p) => a + c(p.id), 0) / g.length : null; };
@@ -1864,14 +2003,15 @@ function refreshRatio(vals = batchValues()) {
   if (r.after.shuttle == null || r.after.car == null) { msg.textContent = '셔틀과 자차 인원이 모두 있어야 비율이 적용됩니다.'; return; }
   if (!r.n) { msg.textContent = '필요 인원을 입력하면 이 비율로 배정했을 때의 예상 출근일이 표시됩니다.'; return; }
   const want = f.shuttle / f.car, got = r.after.car ? r.after.shuttle / r.after.car : Infinity, off = Math.abs(r.after.shuttle - want * r.after.car) > 1.5 && Math.abs(got / want - 1) > 0.1;
-  msg.textContent = `지금 명단은 1명 평균 셔틀 ${day(r.before.shuttle)}, 자차 ${day(r.before.car)}입니다. 이 비율로 ${r.n}일을 자동 배정하면 셔틀 ${day(r.after.shuttle)}, 자차 ${day(r.after.car)}로 예상됩니다.${off ? ' 필요 인원, 휴무, 이미 지난 명단 때문에 설정한 비율과 차이가 납니다.' : ''}`;
+  msg.textContent = `지금 명단은 1명 평균 셔틀 ${day(r.before.shuttle)}, 자차 ${day(r.before.car)}입니다. 이 비율로 ${r.n}일을 자동 배정하면 셔틀 ${day(r.after.shuttle)}, 자차 ${day(r.after.car)}로 예상됩니다.${off ? ' 필요 인원, 휴무, 연속 근무 제한, 이미 지난 명단 때문에 설정한 비율과 차이가 납니다.' : ''}${r.short ? ` 인원이 부족한 날은 ${r.short}일입니다.` : ''}`;
 }
+onInput('streak', () => { ui.ratio = { ...ratioView(), max: +$('streak-max').value, fixed: $('streak-fixed').checked }; refreshBatch(); });
 onInput('ratio', (el) => { ui.ratio = { ...ratioView(), [el.dataset.c]: el.value }; refreshRatio(); });
-on('ratio-preset', (el) => { ui.ratio = { shuttle: el.dataset.s, car: el.dataset.v }; $('ratio-shuttle').value = el.dataset.s; $('ratio-car').value = el.dataset.v; refreshRatio(); });
+on('ratio-preset', (el) => { ui.ratio = { ...ratioView(), shuttle: el.dataset.s, car: el.dataset.v }; $('ratio-shuttle').value = el.dataset.s; $('ratio-car').value = el.dataset.v; refreshRatio(); });
 on('ratio-save', () => {
   const f = ratioParse(); if (!f) return;
-  ui.ratio = null; commit('셔틀·자차 비율 변경', (st) => { st.settings.flowRatio = f; });
-  toast('비율을 저장했습니다. 이미 저장된 명단은 자동 배정을 다시 실행해야 바뀝니다', 'ok');
+  const k = streakOf(); ui.ratio = null; commit('자동 배정 규칙 변경', (st) => { st.settings.flowRatio = f; st.settings.streak = k; });
+  toast('규칙을 저장했습니다. 이미 저장된 명단은 자동 배정을 다시 실행해야 바뀝니다', 'ok');
 });
 const legacyText = () => Object.keys(state.days).filter((k) => k.startsWith(ui.month)).sort().map((k) => { const d = state.days[k]; return [+k.slice(8), d.volume ?? '-', d.chuteRaw ?? '-', d.need ?? '-'].join(', '); }).join('\n');
 function viewBatch() {
@@ -1889,7 +2029,7 @@ const batchValues = () => ui.batch.rows.map(batchParse);
 let batchTimer = 0;
 function refreshBatch() {
   if (ui.batch.tab !== 'table') return;
-  const vals = batchValues(), sim = { ...state, settings: { ...state.settings, flowRatio: ratioParse() || state.settings.flowRatio }, days: { ...state.days } }; let bad = 0, short = 0, targets = 0;
+  const vals = batchValues(), sim = { ...state, settings: { ...state.settings, flowRatio: ratioParse() || state.settings.flowRatio, streak: streakOf() }, days: { ...state.days } }; let bad = 0, short = 0, targets = 0;
   vals.forEach((v, i) => {
     const tr = document.querySelector(`table.batch [data-row="${i}"]`); if (!tr) return;
     for (const c of BATCH_COLS) { const e = Number.isNaN(v[c]); if (e) bad++; tr.querySelector(`[data-c="${c}"]`).setAttribute('aria-invalid', String(e)); }
@@ -1898,7 +2038,7 @@ function refreshBatch() {
     if (v.need == null || Number.isNaN(v.need)) { set('assigned', '—'); set('short', '—'); return; }
     targets++;
     const d = state.days[v.date]; let a, need = v.need;
-    if (d && d.roster.length) a = d.roster.length;
+    if (d && d.roster.length) a = workers(d).length;
     else { const r = autoAssign(sim, v.date, { need: v.need, unavailable: d ? d.unavailable : [] }); a = r.roster.length; need = r.need; sim.days[v.date] = { ...blankDay(), need, roster: r.roster }; }
     const s = Math.max(0, need - a); if (s) short++;
     set('assigned', d && d.roster.length ? `${a} (저장됨)` : String(a)); set('short', String(s), s ? 'bad' : '');
@@ -1940,7 +2080,7 @@ function writeVolumes(st, vals) {
   }
 }
 /** 이미 명단이 있는데 필요 인원을 명단보다 줄인 날짜 */
-const overDays = (vals, skip = new Set()) => vals.filter((v) => v.need != null && !skip.has(v.date) && state.days[v.date] && state.days[v.date].roster.length > v.need && state.days[v.date].need !== v.need);
+const overDays = (vals, skip = new Set()) => vals.filter((v) => v.need != null && !skip.has(v.date) && state.days[v.date] && workers(state.days[v.date]).length > v.need && state.days[v.date].need !== v.need);
 on('batch-save', async () => {
   const vals = batchReady(); if (!vals) return;
   const over = overDays(vals);
@@ -1955,21 +2095,21 @@ on('batch-assign', async () => {
   if (!all.length) { toast('필요 인원을 입력한 날짜가 없습니다', 'bad'); return; }
   if (hasUntyped() && !(await ask('구분 미설정 직원', '근무 구분이 없는 직원은 자동 배정에서 빠집니다. 그대로 진행할까요?', [{ label: '제외하고 진행', value: true, kind: 'primary' }]))) return;
   const has = (v) => Boolean(state.days[v.date] && state.days[v.date].roster.length);
-  const guarded = all.filter((v) => has(v) && v.date < today && !ui.batch.past), open = all.filter((v) => !guarded.includes(v)), exist = open.filter(has), fresh = open.filter((v) => !has(v));
+  const guarded = all.filter((v) => has(v) && ((v.date < today && !ui.batch.past) || hasAtt(state.days[v.date]))), open = all.filter((v) => !guarded.includes(v)), exist = open.filter(has), fresh = open.filter((v) => !has(v));
   let targets = fresh;
-  const guardNote = guarded.length ? `\n지난 날짜 ${guarded.length}일의 저장된 명단은 그대로 둡니다.` : '';
+  const guardNote = guarded.length ? `\n지난 날짜와 출근 체크를 마친 날짜 ${guarded.length}일의 명단은 그대로 둡니다.` : '';
   if (exist.length) {
     const manual = exist.filter((v) => state.days[v.date].mode === 'manual').length;
     const a = await ask('저장된 명단이 있습니다', `${exist.length}일에 이미 배정 명단이 있습니다${manual ? ` (직접 수정한 명단 ${manual}일 포함)` : ''}.\n${exist.map((v) => dayLabel(v.date)).join(', ')}\n\n덮어쓰면 해당 날짜의 수동 명단과 예외 승인이 초기화됩니다.${guardNote}`,
       [...(fresh.length ? [{ label: `명단 없는 ${fresh.length}일만 배정`, value: 'fresh' }] : []), { label: `${exist.length}일 덮어쓰고 배정`, value: 'all', kind: 'danger' }]);
     if (!a) return; if (a === 'all') targets = open;
-  } else if (!fresh.length) { await tell('배정할 날짜가 없습니다', `필요 인원을 입력한 날짜는 모두 지난 날짜이며 명단이 저장되어 있습니다. 다시 배정하려면 '지난 날짜의 저장된 명단도 재배정 대상에 포함'을 선택하세요.`); return; }
+  } else if (!fresh.length) { await tell('배정할 날짜가 없습니다', `필요 인원을 입력한 날짜는 모두 지났거나 출근 체크를 마친 날짜이며 명단이 저장되어 있습니다. 다시 배정하려면 '지난 날짜의 저장된 명단도 재배정 대상에 포함'을 선택하세요. 출근 체크한 날짜는 체크를 지워야 다시 배정할 수 있습니다.`); return; }
   else if (!(await ask('월간 자동 배정', `${targets.length}일을 날짜순으로 배정할까요? 앞 날짜의 배정 결과가 다음 날짜에 반영됩니다.${guardNote}`, [{ label: '자동 배정', value: true, kind: 'primary' }]))) return;
   const over = overDays(vals, new Set(targets.map((v) => v.date)));
   if (over.length) { await tell('필요 인원을 확인하세요', `명단을 유지하는 날짜 중 필요 인원이 명단보다 적은 날짜가 있습니다: ${over.map((v) => dayLabel(v.date)).join(', ')}`); return; }
-  const res = [];
+  const res = [], streak = streakOf();
   const ok = commit(`${monthLabel(ui.month)} 일괄 자동 배정`, (st) => {
-    st.settings.flowRatio = ratio; ui.ratio = null;
+    st.settings.flowRatio = ratio; st.settings.streak = streak; ui.ratio = null;
     writeVolumes(st, vals); const stamp = new Date().toISOString();
     for (const v of targets) if (st.days[v.date]) st.days[v.date].roster = [];   // 다시 배정할 날짜의 옛 명단은 출근일 계산에서 뺀다
     for (const v of [...targets].sort((a, b) => (a.date < b.date ? -1 : 1))) res.push({ date: v.date, ...writeAutoDay(st, v.date, v.need, stamp) });
@@ -2002,7 +2142,7 @@ on('warn-add', async () => {
   const p = personOf(state, $('wn-p').value), date = $('wn-d').value, reason = $('wn-r').value, memo = cleanText($('wn-m').value, LIMITS.memo);
   const err = !p ? '직원을 선택하세요.' : !isDate(date) || date > today ? '경고 일자를 확인하세요. 오늘 이후 날짜는 등록할 수 없습니다.' : !REASONS.includes(reason) ? '사유를 선택하세요.' : reason === '기타' && !memo ? '기타 사유는 상세 메모를 입력하세요.' : '';
   $('wn-msg').textContent = err; if (err) return;
-  const n = warnCount(state, p.id) + 1, future = n >= WARN_LIMIT ? assignedDates(state, p.id, today).filter((k) => !state.days[k].exceptions.some((x) => x.id === p.id)) : [];
+  const n = warnCount(state, p.id) + 1, future = n >= WARN_LIMIT ? openDates(state, p.id, today).filter((k) => !state.days[k].exceptions.some((x) => x.id === p.id)) : [];
   const msg = `${p.name} 님에게 '${reason}' 경고를 등록할까요? 누적 ${n}회가 됩니다.${n >= WARN_LIMIT ? '\n자동 배정 대상에서 제외됩니다.' : ''}${future.length ? `\n\n오늘 이후 ${future.length}일에 배정되어 있습니다:\n${future.map(dayLabel).join(', ')}\n처리 방법을 선택하세요.` : ''}`;
   const mode = await ask('경고 등록 확인', msg, future.length ? [{ label: '나중에 처리', value: 'keep' }, { label: '해당 날짜만 예외 승인', value: 'except' }, { label: '명단에서 제외만', value: 'remove' }, { label: '제외 후 자동 충원', value: 'refill', kind: 'primary' }] : [{ label: '등록', value: 'keep', kind: 'primary' }]);
   if (!mode) return;
@@ -2029,13 +2169,13 @@ function statRows() {
   return personStats(state, ui.month).filter((r) => (type === 'all' || r.type === type) && r.name.includes(q.trim())).sort((a, b) => (a.month - b.month) * dir || (a.total - b.total) * dir || a.name.localeCompare(b.name, 'ko'));
 }
 function viewStats() {
-  return html`<div class="toolbar">${seg('stats-type', [['all', '전체'], ...TYPES.map((t) => [t.id, t.short])], ui.stats.type, '근무 구분')}<div class="row filters"><input type="search" id="st-q" data-in="stats-q" placeholder="이름 검색" aria-label="이름 검색" value="${ui.stats.q}">${seg('stats-sort', [['desc', '많은 순'], ['asc', '적은 순']], ui.stats.sort, '정렬')}<button type="button" class="btn" data-act="csv-stats">${icon('out')}CSV</button></div></div>
-<p class="help">평균 대비는 같은 구분 직원들의 이 달 평균과 비교한 값이며, 함께 나눠 배정하는 셔틀과 자차는 합친 뒤 설정한 출근일 비율(${ratioText(state)})에 맞춰 평균을 냅니다. 평균보다 30% 이상이면서 2회 이상 많으면 <span class="tag warn">편중</span>으로 표시합니다. 앞으로 예정된 배정도 횟수에 포함됩니다.</p><div class="table-wrap" id="stats-table" data-scroll="stats">${statsTable()}</div>`;
+  return html`<div class="toolbar">${seg('stats-type', [['all', '전체'], ...TYPES.map((t) => [t.id, t.short])], ui.stats.type, '근무 구분')}<div class="row filters"><input type="search" id="st-q" data-in="stats-q" placeholder="이름 검색" aria-label="이름 검색" value="${ui.stats.q}">${seg('stats-sort', [['desc', '많은 순'], ['asc', '적은 순']], ui.stats.sort, '정렬')}<button type="button" class="btn" data-act="csv-stats">${icon('out')}CSV</button><button type="button" class="btn primary" data-act="ps-open" data-key="ps-open">${icon('copy')}개인별 안내문</button></div></div>
+<p class="help">평균 대비는 같은 구분 직원들의 이 달 평균과 비교한 값이며, 함께 나눠 배정하는 셔틀과 자차는 합친 뒤 설정한 출근일 비율(${ratioText(state)})에 맞춰 평균을 냅니다. 평균보다 30% 이상이면서 2회 이상 많으면 <span class="tag warn">편중</span>으로 표시합니다. 앞으로 예정된 배정도 횟수에 포함되고, 출근 체크에서 결근으로 표시한 날은 빠집니다.</p><div class="table-wrap" id="stats-table" data-scroll="stats">${statsTable()}</div>`;
 }
 function statsTable() {
   const rows = statRows(), max = Math.max(1, ...rows.map((r) => r.month));
   if (!rows.length) return emptyMsg('표시할 직원이 없습니다.');
-  return html`<table class="cards"><thead><tr><th>이름</th><th>구분</th><th>이 달 근무</th><th class="n">평균 대비</th><th class="n">누적</th><th>마지막 근무일</th><th>근무 날짜</th><th class="n">휴무</th><th class="n">경고</th></tr></thead><tbody>${rows.map((r) => html`<tr><td class="lead"><b>${r.name}</b>${!r.active && html` <span class="tag muted">이전 명단</span>`}</td><td data-l="구분">${typeTag(r.type)}</td><td data-l="이 달 근무"><span class="meter"><i style="width:${(r.month / max) * 100}%;background:var(--c-${r.type})"></i></span><b>${r.month}회</b>${r.heavy && html` <span class="tag warn">편중</span>`}</td><td class="n" data-l="평균 대비">${r.diff > 0 ? '+' : ''}${r.diff.toFixed(1)}</td><td class="n" data-l="누적">${r.total}회</td><td data-l="마지막 근무일">${r.last || '—'}</td><td class="dates" data-l="근무 날짜">${r.dates.length ? r.dates.map((k) => html`<button type="button" class="date-btn" data-act="open-day" data-date="${k}" aria-label="${dayLabel(k)} 열기">${+k.slice(8)}</button>`) : '—'}</td><td class="n" data-l="휴무">${r.off}일</td><td class="n ${r.warn >= WARN_LIMIT ? 'bad' : ''}" data-l="경고">${r.warn}회</td></tr>`)}</tbody></table>`;
+  return html`<table class="cards"><thead><tr><th>이름</th><th>구분</th><th>이 달 근무</th><th class="n">평균 대비</th><th class="n">누적</th><th>마지막 근무일</th><th>근무 날짜</th><th class="n">휴무</th><th class="n">지각</th><th class="n">결근</th><th class="n">경고</th><th></th></tr></thead><tbody>${rows.map((r) => html`<tr><td class="lead"><b>${r.name}</b>${!r.active && html` <span class="tag muted">이전 명단</span>`}</td><td data-l="구분">${typeTag(r.type)}</td><td data-l="이 달 근무"><span class="meter"><i style="width:${(r.month / max) * 100}%;background:var(--c-${r.type})"></i></span><b>${r.month}회</b>${r.heavy && html` <span class="tag warn">편중</span>`}</td><td class="n" data-l="평균 대비">${r.diff > 0 ? '+' : ''}${r.diff.toFixed(1)}</td><td class="n" data-l="누적">${r.total}회</td><td data-l="마지막 근무일">${r.last || '—'}</td><td class="dates" data-l="근무 날짜">${r.dates.length ? r.dates.map((k) => html`<button type="button" class="date-btn" data-act="open-day" data-date="${k}" aria-label="${dayLabel(k)} 열기">${+k.slice(8)}</button>`) : '—'}</td><td class="n" data-l="휴무">${r.off}일</td><td class="n" data-l="지각">${r.late}회</td><td class="n ${r.absent ? 'bad' : ''}" data-l="결근">${r.absent}회</td><td class="n ${r.warn >= WARN_LIMIT ? 'bad' : ''}" data-l="경고">${r.warn}회</td><td>${r.id && r.active && r.dates.length > 0 && html`<button type="button" class="btn small" data-act="ps-open" data-id="${r.id}" data-key="ps-${r.id}" aria-label="${r.name} 근무일 안내문">안내문</button>`}</td></tr>`)}</tbody></table>`;
 }
 on('stats-type', (el) => { ui.stats.type = el.dataset.v; render(); });
 on('stats-sort', (el) => { ui.stats.sort = el.dataset.v; render(); });
@@ -2050,7 +2190,7 @@ function viewNotice() {
   if (!n.date || !ds.includes(n.date)) n.date = ds.includes(today) ? today : ds.find((k) => k > today && k <= addDays(today, 7)) || ds[0] || '';
   return html`<div class="split half"><section class="panel"><div class="panel-head"><h2>기본 문구</h2><span id="nt-state"></span></div><p class="help">아래 버튼을 누르면 커서 위치에 변수가 들어갑니다. 복사할 때 해당 날짜의 값으로 바뀝니다.</p><div class="chips vars">${NOTICE_VARS.map((v) => html`<button type="button" class="chip" data-act="nt-var" data-v="{${v}}">{${v}}</button>`)}</div><label class="sr" for="nt-body">기본 안내문</label><textarea id="nt-body" data-in="nt-body" rows="13" maxlength="5000">${n.body}</textarea><span class="lbl">기본 이름 표시</span>${seg('nt-style', NAME_MODES.map((l, i) => [String(i), l]), String(n.style), '기본 이름 표시')}<p class="field-msg" id="nt-msg" role="alert"></p>
 <div class="row end"><button type="button" class="btn" data-act="nt-reset">기본 문구 복원</button><button type="button" class="btn primary" data-act="nt-save">안내문 저장</button></div></section>
-<section class="panel"><div class="panel-head"><h2>미리보기</h2></div><div class="row filters">${ds.length > 0 && html`<select id="nt-date" data-change="nt-date" aria-label="미리보기 날짜">${ds.slice(0, 120).map((k) => html`<option value="${k}" ${k === n.date ? new Safe('selected') : ''}>${k} (${WEEK[dow(k)]})</option>`)}</select>`}</div>${seg('nt-target', [['all', '전체'], ...TYPES.map((t) => [t.id, t.label])], n.target, '안내 대상')}<pre id="nt-preview" tabindex="0" aria-label="안내문 미리보기"></pre><div class="row end"><button type="button" class="btn" data-act="nt-copy">${icon('copy')}안내문 복사</button></div>
+<section class="panel"><div class="panel-head"><h2>미리보기</h2></div><div class="row filters">${ds.length > 0 && html`<select id="nt-date" data-change="nt-date" aria-label="미리보기 날짜">${ds.slice(0, 120).map((k) => html`<option value="${k}" ${k === n.date ? new Safe('selected') : ''}>${k} (${WEEK[dow(k)]})</option>`)}</select>`}</div>${seg('nt-target', [['all', '전체'], ...TYPES.map((t) => [t.id, t.label])], n.target, '안내 대상')}<pre id="nt-preview" tabindex="0" aria-label="안내문 미리보기"></pre><div class="row end"><button type="button" class="btn" data-act="nt-copy">${icon('copy')}안내문 복사</button><button type="button" class="btn" data-act="ps-open" data-key="nt-personal">개인별 근무일 안내문</button></div>
 <div class="hint info"><span>@표시명은 복사용 글자일 뿐 <b>실제 카카오톡 멘션 알림은 발생하지 않습니다.</b> 알림이 필요하면 카카오톡에서 @를 입력해 대상을 직접 선택하세요.</span></div></section></div>`;
 }
 const sampleDay = () => ({ volume: 12000, chuteRaw: 3000, need: 5, roster: [['김고정', 'fixed'], ['이셔틀', 'shuttle'], ['박자차', 'car'], ['최가용', 'avail']].map(([name, type]) => ({ id: null, name, type })) });
@@ -2067,7 +2207,7 @@ on('nt-style', (el) => { ui.notice.style = +el.dataset.v; ui.notice.dirty = true
 on('nt-target', (el) => { ui.notice.target = el.dataset.v; render(); });
 on('nt-var', (el) => { const t = $('nt-body'); t.setRangeText(el.dataset.v, t.selectionStart, t.selectionEnd, 'end'); t.focus(); ui.notice.body = t.value; ui.notice.dirty = true; refreshNotice(); });
 on('nt-reset', async () => { if (!(await ask('기본 문구 복원', '처음 제공된 문구로 바꿀까요? 저장을 눌러야 적용됩니다.', [{ label: '복원', value: true, kind: 'primary' }]))) return; Object.assign(ui.notice, { body: DEFAULT_TEMPLATE, style: 0, dirty: true }); render(); });
-on('nt-save', () => { const n = ui.notice; if (!n.body.trim() || !noticePreview()) { $('nt-msg').textContent = '안내문에 표시할 내용을 입력하세요.'; $('nt-body').focus(); return; } n.dirty = false; if (commit('안내문 저장', (st) => { st.notice = { body: n.body, style: n.style }; })) toast('안내문을 저장했습니다. 다음 날짜에도 적용됩니다', 'ok'); });
+on('nt-save', () => { const n = ui.notice; if (!n.body.trim() || !noticePreview()) { $('nt-msg').textContent = '안내문에 표시할 내용을 입력하세요.'; $('nt-body').focus(); return; } n.dirty = false; if (commit('안내문 저장', (st) => { st.notice = { ...st.notice, body: n.body, style: n.style }; })) toast('안내문을 저장했습니다. 다음 날짜에도 적용됩니다', 'ok'); });
 on('nt-copy', async () => { if (!ui.notice.date) { toast('저장된 배정 명단이 있어야 복사할 수 있습니다', 'bad'); return; } toast((await copyText(noticePreview())) ? '안내문을 복사했습니다' : '자동 복사가 막혀 있어요. 미리보기 글을 직접 선택해 복사하세요'); });
 
 /* ============================================================
@@ -2143,18 +2283,18 @@ ${ds.length > 0 && item('일일 배정 명단', '구분별 명단 세로 1장', 
 ${item('열람용 근무표 (HTML)', `${monthLabel(ui.month)} 근무표만 볼 수 있는 파일입니다. 전화번호·생년월일·성별·경고 기록은 들어가지 않습니다.`, html`<label class="check"><input type="checkbox" id="sh-off">휴무자 이름 포함</label><button type="button" class="btn primary" data-act="share-view">파일 만들기</button>`)}
 ${item('편집 가능한 프로그램 파일 (HTML)', '프로그램과 데이터를 한 파일에 담아 다른 PC에서 이어서 편집할 수 있습니다. 받은 쪽에서 바꾼 내용은 이쪽에 반영되지 않습니다.', html`<label class="check"><input type="checkbox" id="sh-personal">개인정보·경고 기록 포함</label><button type="button" class="btn" data-act="share-app">파일 만들기</button>`)}</ul></section>`;
 }
-const namesOf = (d, t) => d.roster.filter((e) => e.type === t).map((e) => e.name).join(', ');
+const namesOf = (d, t) => workers(d).filter((e) => e.type === t).map((e) => e.name).join(', ');
 on('csv-month', () => {
   const ds = Object.keys(state.days).filter((k) => k.startsWith(ui.month)).sort(); if (!ds.length) { toast('이 달에 저장된 일정이 없습니다', 'bad'); return; }
   const rows = [['일자', '요일', '총물량', '슈트 원물량', '슈트물량', '배정 당시 휴무', '필요', '배정', '부족', '고정 명단', '순환 명단', '셔틀', '자차', '가용인원', '구분 미기록', '출근 불가', '배정 방식', '상태']];
-  for (const k of ds) { const d = state.days[k], i = dayInfo(state, k, today); rows.push([k, WEEK[dow(k)], d.volume, d.chuteRaw, i.chute, d.offSnap.map((x) => x.name).join(', '), d.need, i.assigned, i.shortage, namesOf(d, 'fixed'), d.roster.filter((e) => e.type !== 'fixed').map((e) => e.name).join(', '), namesOf(d, 'shuttle'), namesOf(d, 'car'), namesOf(d, 'avail'), namesOf(d, 'none'), d.unavailable.map((id) => personOf(state, id)?.name).filter(Boolean).join(', '), i.assigned ? (d.mode === 'manual' ? '수동' : '자동') : '', STATUS[i.status].label]); }
+  for (const k of ds) { const d = state.days[k], i = dayInfo(state, k, today); rows.push([k, WEEK[dow(k)], d.volume, d.chuteRaw, i.chute, d.offSnap.map((x) => x.name).join(', '), d.need, i.assigned, i.shortage, namesOf(d, 'fixed'), workers(d).filter((e) => e.type !== 'fixed').map((e) => e.name).join(', '), namesOf(d, 'shuttle'), namesOf(d, 'car'), namesOf(d, 'avail'), namesOf(d, 'none'), d.unavailable.map((id) => personOf(state, id)?.name).filter(Boolean).join(', '), i.assigned ? (d.mode === 'manual' ? '수동' : '자동') : '', STATUS[i.status].label]); }
   download(`${ui.month}-근무표.csv`, toCsv(rows), 'text/csv;charset=utf-8'); toast('CSV를 저장했습니다', 'ok');
 });
 on('csv-stats', () => {
   const rows = [['이름', '구분', '이 달 근무', '구분 평균 대비', '월말 누적', '마지막 근무일', '근무 날짜', '휴무 횟수'], ...personStats(state, ui.month).sort((a, b) => b.month - a.month).map((r) => [r.name + (r.active ? '' : ' (이전 명단)'), typeInfo(r.type).label, r.month, r.diff.toFixed(1), r.total, r.last, r.dates.map((k) => +k.slice(8) + '일').join(', '), r.off])];
   download(`${ui.month}-개인별근무통계.csv`, toCsv(rows), 'text/csv;charset=utf-8'); toast('CSV를 저장했습니다', 'ok');
 });
-on('csv-day', () => { const k = $('ex-csv').value, d = state.days[k]; download(`${k}-배정명단.csv`, toCsv([['일자', '번호', '구분', '이름', '배정 방식'], ...d.roster.map((e, i) => [k, i + 1, typeInfo(e.type).label, e.name, e.src === 'manual' ? '수동' : '자동'])]), 'text/csv;charset=utf-8'); toast('CSV를 저장했습니다', 'ok'); });
+on('csv-day', () => { const k = $('ex-csv').value, d = state.days[k]; download(`${k}-배정명단.csv`, toCsv([['일자', '번호', '구분', '이름', '배정 방식'], ...workers(d).map((e, i) => [k, i + 1, typeInfo(e.type).label, e.name, e.src === 'manual' ? '수동' : '자동'])]), 'text/csv;charset=utf-8'); toast('CSV를 저장했습니다', 'ok'); });
 
 function monthPrint(ym, withNames, { off = false } = {}) {
   const s = monthSummary(state, ym, today), dates = monthDates(ym), cells = [...Array(dow(dates[0])).fill(null), ...s.infos]; while (cells.length % 7) cells.push(null);
@@ -2179,9 +2319,9 @@ on('share-view', () => {
 });
 on('share-app', async () => {
   const personal = $('sh-personal').checked;
-  if (!(await ask('프로그램 파일 만들기', personal ? '전화번호, 생년월일, 성별, 경고 사유와 메모까지 모든 데이터가 암호화 없이 파일에 들어갑니다. 받는 사람을 꼭 확인하세요.' : '연락처·생년월일·성별·표시명과 경고 기록을 뺀 데이터를 담습니다. 경고 기록이 빠지므로 받은 파일에서는 경고 3회 이상 직원도 자동 배정될 수 있습니다.', [{ label: '파일 만들기', value: true, kind: personal ? 'danger' : 'primary' }]))) return;
+  if (!(await ask('프로그램 파일 만들기', personal ? '전화번호, 생년월일, 성별, 경고 사유와 메모, 지각·결근까지 모든 데이터가 암호화 없이 파일에 들어갑니다. 받는 사람을 꼭 확인하세요.' : '연락처·생년월일·성별·표시명과 경고, 지각·결근 기록을 뺀 데이터를 담습니다. 경고 기록이 빠지므로 받은 파일에서는 경고 3회 이상 직원도 자동 배정될 수 있습니다.', [{ label: '파일 만들기', value: true, kind: personal ? 'danger' : 'primary' }]))) return;
   const data = clone(state); data.trash = [];
-  if (!personal) { stripPersonal(data); data.warnings = []; for (const d of Object.values(data.days)) { d.exceptions = []; d.roster.forEach((e) => { delete e.ex; }); } }
+  if (!personal) { stripPersonal(data); data.warnings = []; for (const d of Object.values(data.days)) { d.exceptions = []; d.roster = workers(d); d.roster.forEach((e) => { delete e.ex; delete e.att; }); } }
   const payload = JSON.stringify({ uid: newId('s'), data }).replace(/[<>&\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   download(`물류센터_통합근무관리_${today}${personal ? '_개인정보포함' : ''}.html`, appSource(payload), 'text/html;charset=utf-8'); toast('프로그램 파일을 저장했습니다', 'ok');
 });
