@@ -260,6 +260,13 @@ function flowHistory(st, date) {
   return (id) => m.get(id) || { count: 0, last: '' };
 }
 
+/** 같은 달에 배정된 날 수 (대상 날짜 제외). 셔틀·자차를 공평하게 나누는 기준 */
+function monthCounts(st, date) {
+  const m = new Map(), ym = date.slice(0, 7);
+  for (const [k, d] of Object.entries(st.days)) if (k !== date && k.startsWith(ym)) for (const e of d.roster) if (e.id) m.set(e.id, (m.get(e.id) || 0) + 1);
+  return (id) => m.get(id) || 0;
+}
+
 /** 배정 불가 사유: 'off' | 'unavailable' | 'warn' | 'type' | null */
 function blockReason(st, p, date, { unavailable = [], exceptions = [] } = {}) {
   if (offKind(p, date)) return 'off';
@@ -270,14 +277,15 @@ function blockReason(st, p, date, { unavailable = [], exceptions = [] } = {}) {
 }
 const BLOCK_LABEL = { off: '휴무', unavailable: '출근 불가', warn: '경고 3회 이상', type: '구분 미설정' };
 
-/** 순위대로 정렬된 후보. 고정 → (예외 승인) → 셔틀 → 자차 → 가용 → 근무 횟수 → 마지막 근무일 → 등록 순서 */
+/** 순위대로 정렬된 후보. 고정 → (예외 승인) → 셔틀·자차 → 가용(마지막).
+ * 셔틀·자차는 한 묶음으로 보고 이 달 출근일이 적은 사람부터, 같으면 셔틀 → 누적 횟수 → 마지막 근무일 → 등록 순서 */
 function rankCandidates(st, date, ctx) {
-  const h = flowHistory(st, date);
+  const h = flowHistory(st, date), mc = monthCounts(st, date), last = (p) => (p.type === 'avail' ? 1 : 0);
   const exc = ctx.exceptions || [];
   const usable = activePeople(st).filter((p) => !blockReason(st, p, date, ctx));
   const fixed = usable.filter((p) => p.type === 'fixed');
-  const flow = usable.filter((p) => p.type !== 'fixed').map((p, i) => ({ p, i, h: h(p.id), e: exc.includes(p.id) && isLocked(st, p.id) ? 1 : 0 }));
-  flow.sort((a, b) => b.e - a.e || TYPE_IDS.indexOf(a.p.type) - TYPE_IDS.indexOf(b.p.type) || a.h.count - b.h.count
+  const flow = usable.filter((p) => p.type !== 'fixed').map((p, i) => ({ p, i, h: h(p.id), m: mc(p.id), e: exc.includes(p.id) && isLocked(st, p.id) ? 1 : 0 }));
+  flow.sort((a, b) => b.e - a.e || last(a.p) - last(b.p) || a.m - b.m || TYPE_IDS.indexOf(a.p.type) - TYPE_IDS.indexOf(b.p.type) || a.h.count - b.h.count
     || (a.h.last < b.h.last ? -1 : a.h.last > b.h.last ? 1 : 0) || a.i - b.i);
   return { fixed, flow: flow.map((x) => x.p) };
 }
@@ -383,10 +391,10 @@ function personStats(st, ym) {
     r.off = p && p.active ? dates.filter((d) => offKind(p, d)).length : 0;
     r.warn = r.id ? warnCount(st, r.id) : 0;
   }
-  for (const t of [...TYPE_IDS, 'none']) {                // 편중: 같은 구분 현재 직원 평균 대비
-    const g = list.filter((r) => r.type === t && r.active);
+  for (const ts of [['fixed'], ['shuttle', 'car'], ['avail'], ['none']]) {   // 편중: 함께 순환하는 직원 평균 대비 (셔틀·자차는 한 묶음)
+    const g = list.filter((r) => ts.includes(r.type) && r.active);
     const avg = g.length ? g.reduce((a, r) => a + r.month, 0) / g.length : 0;
-    for (const r of list.filter((x) => x.type === t)) { r.avg = avg; r.diff = r.month - avg; r.heavy = r.active && g.length > 1 && r.diff >= 2 && r.month >= avg * 1.3; }
+    for (const r of list.filter((x) => ts.includes(x.type))) { r.avg = avg; r.diff = r.month - avg; r.heavy = r.active && g.length > 1 && r.diff >= 2 && r.month >= avg * 1.3; }
   }
   return list;
 }
@@ -1095,7 +1103,7 @@ ${barChart({ id: 'rate', title: '일별 배정률', unit: '%', max: 100, color: 
 ${ps.length ? html`<div class="hbars" data-scroll="hbars">${ps.map((r) => html`<button type="button" class="hbar" data-act="person-stat" data-id="${r.key}" title="${r.name} ${r.month}회 · 최근 ${r.last || '—'}"><span>${r.name}</span><i><b style="width:${(r.month / pmax) * 100}%;background:var(--c-${r.type})"></b></i><em>${r.month}회</em></button>`)}</div>` : emptyMsg('이 달 배정 기록이 없습니다.')}</section></div>`;
 }
 function welcome() {
-  return html`<section class="welcome"><h2>먼저 근무 인원을 등록하세요</h2><p>인원을 등록하고 날짜별 물량과 필요 인원을 넣으면 고정 → 셔틀 → 자차 → 가용 순으로 자동 배정됩니다.</p>
+  return html`<section class="welcome"><h2>먼저 근무 인원을 등록하세요</h2><p>인원을 등록하고 날짜별 물량과 필요 인원을 넣으면 고정 → 셔틀·자차 → 가용 순으로 자동 배정됩니다. 셔틀과 자차는 이 달 출근일이 비슷해지도록 나눕니다.</p>
 <div class="row"><button type="button" class="btn primary" data-act="bulk-open">${icon('grid')}인원 일괄 등록</button><button type="button" class="btn" data-act="restore-pick">${icon('db')}기존 백업 파일 불러오기</button><button type="button" class="btn" data-act="demo-enter">예시 데이터로 둘러보기</button></div>
 <p class="muted">기존 프로그램을 쓰고 있었다면 거기서 <b>백업</b>을 받아 여기서 불러오세요. 예시 데이터는 실제 데이터와 따로 저장됩니다.</p></section>`;
 }
@@ -1274,10 +1282,10 @@ ${conf.length > 0 && html`<div class="hint warn"><span><b>휴무 충돌</b> ${co
 <p class="line-row"><b>휴무자 ${off.length}명</b><span>${off.map((p) => p.name).join(', ') || '없음'}</span></p><p class="line-row"><b>출근 불가 ${absent.length}명</b><span>${absent.map((p) => p.name).join(', ') || '없음'}</span></p>`);
 }
 function drawCands() {
-  const x = dayDraft, q = x.qa.trim(), h = flowHistory(state, x.date), inIds = new Set(x.roster.map((e) => e.id)), ctx = draftCtx();
-  const list = activePeople(state).filter((p) => !inIds.has(p.id) && p.name.includes(q)).map((p) => ({ p, b: blockReason(state, p, x.date, ctx), h: h(p.id) }))
-    .sort((a, b) => Boolean(a.b) - Boolean(b.b) || TYPE_IDS.indexOf(a.p.type) - TYPE_IDS.indexOf(b.p.type) || a.h.count - b.h.count || (a.h.last < b.h.last ? -1 : a.h.last > b.h.last ? 1 : 0));
-  fill('dd-cands', list.length ? list.map(({ p, b, h: hh }) => html`<div class="cand"><b>${p.name}</b>${typeTag(p.type)}<small class="${b ? 'bad' : ''}">${b ? BLOCK_LABEL[b] : p.type === 'fixed' ? '배정 가능' : `이전 근무 ${hh.count}회${hh.last ? ' · 최근 ' + hh.last.slice(5).replace('-', '/') : ''}`}</small><button type="button" class="btn small" data-act="dd-add" data-id="${p.id}" data-key="add-${p.id}" ${b === 'unavailable' || b === 'type' ? new Safe('disabled') : ''}>${b === 'warn' ? '예외 승인 후 추가' : '추가'}</button></div>`) : html`<p class="muted pad">추가할 수 있는 직원이 없습니다.</p>`);
+  const x = dayDraft, q = x.qa.trim(), h = flowHistory(state, x.date), mc = monthCounts(state, x.date), inIds = new Set(x.roster.map((e) => e.id)), ctx = draftCtx();
+  const list = activePeople(state).filter((p) => !inIds.has(p.id) && p.name.includes(q)).map((p) => ({ p, b: blockReason(state, p, x.date, ctx), h: h(p.id), m: mc(p.id), g: p.type === 'fixed' ? 0 : p.type === 'avail' ? 2 : 1 }))
+    .sort((a, b) => Boolean(a.b) - Boolean(b.b) || a.g - b.g || a.m - b.m || TYPE_IDS.indexOf(a.p.type) - TYPE_IDS.indexOf(b.p.type) || a.h.count - b.h.count || (a.h.last < b.h.last ? -1 : a.h.last > b.h.last ? 1 : 0));
+  fill('dd-cands', list.length ? list.map(({ p, b, h: hh, m }) => html`<div class="cand"><b>${p.name}</b>${typeTag(p.type)}<small class="${b ? 'bad' : ''}">${b ? BLOCK_LABEL[b] : p.type === 'fixed' ? '배정 가능' : `이 달 ${m}일${hh.last ? ' · 최근 ' + hh.last.slice(5).replace('-', '/') : ''}`}</small><button type="button" class="btn small" data-act="dd-add" data-id="${p.id}" data-key="add-${p.id}" ${b === 'unavailable' || b === 'type' ? new Safe('disabled') : ''}>${b === 'warn' ? '예외 승인 후 추가' : '추가'}</button></div>`) : html`<p class="muted pad">추가할 수 있는 직원이 없습니다.</p>`);
 }
 function draftErrors() {
   const x = dayDraft, e = {};
@@ -1485,7 +1493,7 @@ function viewPeople() {
   const tabs = [['all', `전체 ${all.length}`], ...TYPES.map((t) => [t.id, `${t.short} ${all.filter((p) => p.type === t.id).length}`]), ...(none ? [['none', `미설정 ${all.filter((p) => p.type === 'none').length}`]] : []), ...(gone.length ? [['gone', `삭제된 인원 ${gone.length}`]] : [])];
   if (!tabs.some(([v]) => v === ui.people.tab)) ui.people.tab = 'all';
   return html`<div class="toolbar">${seg('people-tab', tabs, ui.people.tab, '근무 구분')}<div class="row"><button type="button" class="btn" data-act="bulk-open">${icon('grid')}일괄 등록</button><button type="button" class="btn primary" data-act="person-new">${icon('plus')}인원 추가</button></div></div>
-<div class="toolbar"><div class="row filters"><input type="search" id="pp-q" data-in="people-q" placeholder="이름, 표시명, 전화번호 검색" aria-label="인원 검색" value="${ui.people.q}"><select id="pp-f" data-change="people-filter" aria-label="조건 필터">${[['all', '모든 조건'], ['locked', '경고로 배정 제외'], ['warned', '경고 있음'], ['weekly', '고정휴무 있음'], ['offtoday', '오늘 휴무']].map(([v, l]) => html`<option value="${v}" ${v === ui.people.filter ? new Safe('selected') : ''}>${l}</option>`)}</select></div><p class="muted">배정 순서: 고정 → 셔틀 → 자차 → 가용(마지막)</p></div>
+<div class="toolbar"><div class="row filters"><input type="search" id="pp-q" data-in="people-q" placeholder="이름, 표시명, 전화번호 검색" aria-label="인원 검색" value="${ui.people.q}"><select id="pp-f" data-change="people-filter" aria-label="조건 필터">${[['all', '모든 조건'], ['locked', '경고로 배정 제외'], ['warned', '경고 있음'], ['weekly', '고정휴무 있음'], ['offtoday', '오늘 휴무']].map(([v, l]) => html`<option value="${v}" ${v === ui.people.filter ? new Safe('selected') : ''}>${l}</option>`)}</select></div><p class="muted">배정 순서: 고정 → 셔틀·자차(이 달 출근일이 적은 사람부터, 같으면 셔틀 먼저) → 가용(마지막)</p></div>
 <div class="table-wrap" data-scroll="people" id="people-table">${peopleTable()}</div>`;
 }
 function peopleTable() {
@@ -1851,6 +1859,7 @@ on('batch-assign', async () => {
   const res = [];
   const ok = commit(`${monthLabel(ui.month)} 일괄 자동 배정`, (st) => {
     writeVolumes(st, vals); const stamp = new Date().toISOString();
+    for (const v of targets) if (st.days[v.date]) st.days[v.date].roster = [];   // 다시 배정할 날짜의 옛 명단은 출근일 계산에서 뺀다
     for (const v of [...targets].sort((a, b) => (a.date < b.date ? -1 : 1))) res.push({ date: v.date, ...writeAutoDay(st, v.date, v.need, stamp) });
     ui.batch.dirty = false;
   });
@@ -1909,7 +1918,7 @@ function statRows() {
 }
 function viewStats() {
   return html`<div class="toolbar">${seg('stats-type', [['all', '전체'], ...TYPES.map((t) => [t.id, t.short])], ui.stats.type, '근무 구분')}<div class="row filters"><input type="search" id="st-q" data-in="stats-q" placeholder="이름 검색" aria-label="이름 검색" value="${ui.stats.q}">${seg('stats-sort', [['desc', '많은 순'], ['asc', '적은 순']], ui.stats.sort, '정렬')}<button type="button" class="btn" data-act="csv-stats">${icon('out')}CSV</button></div></div>
-<p class="help">평균 대비는 같은 구분 직원들의 이 달 평균과 비교한 값입니다. 평균보다 30% 이상이면서 2회 이상 많으면 <span class="tag warn">편중</span>으로 표시합니다. 앞으로 예정된 배정도 횟수에 포함됩니다.</p><div class="table-wrap" id="stats-table" data-scroll="stats">${statsTable()}</div>`;
+<p class="help">평균 대비는 같은 구분 직원들의 이 달 평균과 비교한 값이며, 함께 나눠 배정하는 셔틀과 자차는 합쳐서 평균을 냅니다. 평균보다 30% 이상이면서 2회 이상 많으면 <span class="tag warn">편중</span>으로 표시합니다. 앞으로 예정된 배정도 횟수에 포함됩니다.</p><div class="table-wrap" id="stats-table" data-scroll="stats">${statsTable()}</div>`;
 }
 function statsTable() {
   const rows = statRows(), max = Math.max(1, ...rows.map((r) => r.month));
