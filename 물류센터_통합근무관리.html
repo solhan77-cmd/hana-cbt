@@ -116,6 +116,7 @@ table.grid input,table.grid select{width:100%;border:1px solid transparent;borde
 .rule{min-width:170px;font-size:13px;color:var(--ink2)}.rule small{display:block;color:var(--ink3)}.ratio-row select{width:auto}.att-list{margin:10px 0}.att-row{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid var(--line)}.att-row b{min-width:64px;font-weight:500}.att-row .seg{margin-left:auto}.att-row .seg .on.late{background:var(--warn-s);color:var(--warn)}.att-row .seg .on.absent{background:var(--bad-s);color:var(--bad)}sup.bad{color:var(--bad)}sup.warn{color:var(--warn)}.ps-nav{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}.ps-nav select{flex:1 1 150px;min-width:0}
 .flow-diff{margin-bottom:10px}
 #stats-table td.n{white-space:nowrap}
+.warn-pick{margin-top:12px;border-top:1px solid var(--line)}.warn-pick .check{display:flex;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line)}.warn-pick small{margin-left:auto;color:var(--ink3)}.warn-pick small.bad{color:var(--bad)}
 /* 모달 */
 .overlay{position:fixed;inset:0;background:rgba(20,30,48,.42);z-index:100;display:grid;place-items:center;padding:20px}.modal{background:#fff;border-radius:8px;width:min(620px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;box-shadow:0 10px 34px rgba(18,30,52,.2)}.modal.wide{width:min(780px,100%);height:calc(100dvh - 40px);max-height:920px}.modal.small{width:min(500px,100%)}
 .modal-head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:16px}.modal-body{padding:14px 18px;overflow-y:auto;overscroll-behavior:contain;flex:1}.modal-foot{display:flex;gap:8px;padding:11px 18px;border-top:1px solid var(--line);flex-wrap:wrap;justify-content:flex-end;align-items:center}.ask-msg{white-space:pre-line;margin-bottom:8px}.day-nav{display:flex;align-items:center;gap:4px}
@@ -930,12 +931,12 @@ async function closeModal(id, force = false) {
 }
 let askSeq = 0;
 /** 확인창. buttons: [{label, value, kind}] → 선택한 value (닫으면 null) */
-function ask(title, message, buttons, extra = '') {
+function ask(title, message, buttons, extra = '', cancel = '취소') {
   return new Promise((resolve) => {
     const id = 'ask-' + ++askSeq; let result = null;
     const list = buttons || [{ label: '확인', value: true, kind: 'primary' }];
     const el = openModal({ id, title, size: 'small', role: 'alertdialog', body: html`<p class="ask-msg">${message}</p>${extra}`,
-      foot: html`<button type="button" class="btn ${list.length ? '' : 'primary'}" data-act="modal-close">${list.length ? '취소' : '확인'}</button>${list.map((b, i) => html`<button type="button" class="btn ${b.kind || ''}" data-ask="${i}">${b.label}</button>`)}`, onClose: () => resolve(result) });
+      foot: html`<button type="button" class="btn ${list.length ? '' : 'primary'}" data-act="modal-close">${list.length ? cancel : '확인'}</button>${list.map((b, i) => html`<button type="button" class="btn ${b.kind || ''}" data-ask="${i}">${b.label}</button>`)}`, onClose: () => resolve(result) });
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-ask]'); if (!b) return;
       const v = list[+b.dataset.ask].value; result = typeof v === 'function' ? v(el) : v; closeModal(id, true);
@@ -1552,26 +1553,30 @@ function drawAttend() {
   const list = state.days[attUi.date].roster, n = (v) => list.filter((e) => attUi.marks[attKey(e)] === v).length;
   fill('attend-body', html`<p class="help">모두 출근으로 표시되어 있습니다. <b>지각·결근한 사람만</b> 바꾸고 저장하세요.</p><dl class="mini strip">${ATT.map(([v, l]) => html`<div class="${v === 'absent' && n(v) ? 'bad' : ''}"><dt>${l}</dt><dd>${n(v)}</dd></div>`)}</dl>
 <div class="att-list">${[...list].sort((a, b) => (TYPE_IDS.indexOf(a.type) + 9) % 9 - (TYPE_IDS.indexOf(b.type) + 9) % 9).map((e) => html`<div class="att-row"><b>${e.name}</b>${typeTag(e.type)}<div class="seg" role="group" aria-label="${e.name} 출근 상태">${ATT.map(([v, l]) => { const o = attUi.marks[attKey(e)] === v; return html`<button type="button" class="${o ? 'on ' + v : ''}" data-act="att-set" data-id="${attKey(e)}" data-v="${v}" data-key="att-${attKey(e)}-${v}" aria-pressed="${String(o)}">${l}</button>`; })}</div></div>`)}</div>
-<p class="muted">결근한 날은 출근일에서 빠져 다음 배정 순번이 앞당겨집니다. 경고는 자동으로 붙지 않으니 필요하면 경고 관리에서 등록하세요.</p>`);
+<p class="muted">결근한 날은 출근일에서 빠져 다음 배정 순번이 앞당겨집니다. 저장하면 경고를 등록할지 물어봅니다.</p>`);
 }
 on('att-set', (el) => { attUi.marks[el.dataset.id] = el.dataset.v; attUi.dirty = true; drawAttend(); });
 on('att-clear', async () => {
-  const { date } = attUi; if (!(await ask('출근 체크 지우기', `${dayLabel(date)}의 출근·지각·결근 표시를 모두 지울까요? 명단은 그대로 둡니다.`, [{ label: '지우기', value: true, kind: 'danger' }]))) return;
+  const { date } = attUi, had = state.days[date].roster.filter((e) => ATT_REASON[e.att] && e.id).map((e) => personOf(state, e.id)).filter((p) => p && attWarnings(p.id, date).length); if (!(await ask('출근 체크 지우기', `${dayLabel(date)}의 출근·지각·결근 표시를 모두 지울까요? 명단은 그대로 둡니다.`, [{ label: '지우기', value: true, kind: 'danger' }]))) return;
   if (!commit(`${dayLabel(date)} 출근 체크 지우기`, (st) => st.days[date].roster.forEach((e) => { delete e.att; }))) return;
-  await closeModal('attend', true); refreshOpenDay(); toast('출근 체크를 지웠습니다');
+  await closeModal('attend', true); refreshOpenDay(); toast('출근 체크를 지웠습니다'); await offerWarnCancel(date, had, '출근 체크를 지운');
 });
 on('att-save', async () => {
-  const { date, marks } = attUi;
+  const { date, marks } = attUi, prev = Object.fromEntries(state.days[date].roster.map((e) => [attKey(e), e.att]));
   if (!commit(`${dayLabel(date)} 출근 체크`, (st) => st.days[date].roster.forEach((e) => { e.att = marks[attKey(e)] || 'ok'; }))) return;
   await closeModal('attend', true); refreshOpenDay();
   const d = state.days[date], gone = attCount(d, 'absent'), late = attCount(d, 'late'), short = d.need == null ? 0 : Math.max(0, d.need - workers(d).length);
   toast(`출근 체크 저장 완료${late ? ` · 지각 ${late}명` : ''}${gone ? ` · 결근 ${gone}명` : ''}`, 'ok');
-  if (date !== today || !gone || !short) return;
+  if (date === today && gone && short) await fillAbsence(date, short);
+  await offerWarnings(date, prev);
+});
+async function fillAbsence(date, short) {
+  const d = state.days[date];
   const r = autoAssign(state, date, { need: d.need, unavailable: d.unavailable, exceptions: d.exceptions.map((x) => x.id), keep: d.roster }), add = r.roster.slice(d.roster.length);
   if (!add.length) { await tell('빈자리가 있습니다', `결근으로 ${short}명이 부족하지만 대신 나올 수 있는 직원이 없습니다.`); return; }
   if (!(await ask('빈자리를 채울까요?', `결근으로 ${short}명이 부족합니다.\n다음 순번: ${add.map((e) => e.name).join(', ')}`, [{ label: `${add.length}명 넣기`, value: true, kind: 'primary' }]))) return;
   commit(`${dayLabel(date)} 결근 대타`, (st) => { st.days[date].roster = r.roster; st.days[date].savedAt = new Date().toISOString(); }); refreshOpenDay(); toast(`${add.map((e) => e.name).join(', ')} 추가`, 'ok');
-});
+}
 
 /* ---------- 개인별 근무일 안내문 ---------- */
 let psUi = null;
@@ -2156,19 +2161,59 @@ function warnHistory(pid, canCancel) {
 }
 onInput('warn-q', (el) => { ui.warn.q = el.value; const rows = state.people.filter((x) => !x.purged).map((x) => ({ p: x, n: warnCount(state, x.id), all: state.warnings.filter((w) => w.personId === x.id).length })).filter((r) => r.all && r.p.name.includes(el.value.trim())).sort((a, b) => b.n - a.n); fill('wn-list', warnList(rows)); });
 onInput('warn-pick', (el) => { ui.warn.pid = el.value; const keep = ['wn-d', 'wn-r', 'wn-m'].map((i) => [i, $(i).value]); render(); keep.forEach(([i, v]) => { $(i).value = v; }); });
+/** 경고가 3회 이상이 될 때 영향받는 오늘 이후 일정 (예외 승인한 날·출근 체크한 날 제외) */
+const warnFuture = (p, n) => (n >= WARN_LIMIT ? openDates(state, p.id, today).filter((k) => !state.days[k].exceptions.some((x) => x.id === p.id)) : []);
+const WARN_MODES = [{ label: '나중에 처리', value: 'keep' }, { label: '해당 날짜만 예외 승인', value: 'except' }, { label: '명단에서 제외만', value: 'remove' }, { label: '제외 후 자동 충원', value: 'refill', kind: 'primary' }];
+const warnFutureText = (future) => `오늘 이후 ${future.length}일에 배정되어 있습니다:\n${future.map(dayLabel).join(', ')}\n처리 방법을 선택하세요.`;
+/** 경고 1건 기록 + 선택한 방법으로 이후 일정 처리. 명단이 바뀐 날짜를 돌려준다 */
+function recordWarning(st, { p, date, reason, memo, future, mode }, at) {
+  st.warnings.push({ id: newId('w'), personId: p.id, date, reason, memo, createdAt: at, canceledAt: null });
+  if (mode === 'except') for (const k of future) { st.days[k].exceptions.push({ id: p.id, name: p.name, at }); st.days[k].roster.forEach((e) => { if (e.id === p.id) e.ex = true; }); }
+  return mode === 'remove' || mode === 'refill' ? releaseFrom(st, p.id, future, mode, at) : [];
+}
+
+/* 출근 체크에서 지각·결근을 저장한 뒤 경고 등록 여부를 묻는다 */
+const ATT_REASON = { late: '지각', absent: '무단결근' };
+const attWarnings = (id, date) => state.warnings.filter((w) => w.personId === id && w.date === date && !w.canceledAt && Object.values(ATT_REASON).includes(w.reason));
+async function offerWarnings(date, prev) {
+  const people = state.days[date].roster.map((e) => ({ e, p: e.id && personOf(state, e.id) })).filter((x) => x.p && x.p.active);
+  const undo = people.filter(({ e, p }) => ATT_REASON[prev[attKey(e)]] && e.att === 'ok' && attWarnings(p.id, date).length);
+  await offerWarnCancel(date, undo.map((x) => x.p), '출근으로 바뀐');
+  const rows = people.filter(({ e, p }) => ATT_REASON[e.att] && !attWarnings(p.id, date).length).map(({ e, p }) => ({ p, reason: ATT_REASON[e.att], n: warnCount(state, p.id) + 1, on: prev[attKey(e)] !== e.att }));
+  if (!rows.length) return;
+  const picked = await ask('경고도 등록할까요?', `${dayLabel(date)} 지각·결근 ${rows.length}명입니다. 미리 연락한 사람은 체크를 빼세요.`,
+    [{ label: '선택한 사람 경고 등록', kind: 'primary', value: (el) => [...el.querySelectorAll('input:checked')].map((i) => rows[+i.value]) }],
+    html`<div class="warn-pick">${rows.map((r, i) => html`<label class="check"><input type="checkbox" value="${i}" ${r.on ? new Safe('checked') : ''}><b>${r.p.name}</b><span class="tag warn">${r.reason}</span><small class="${r.n >= WARN_LIMIT ? 'bad' : ''}">누적 ${r.n - 1} → ${r.n}회${r.n >= WARN_LIMIT ? ' · 자동 배정에서 제외' : ''}</small></label>`)}</div>`, '경고 없이 넘어가기');
+  if (!picked || !picked.length) return;
+  const items = [];
+  for (const r of picked) {
+    const future = warnFuture(r.p, r.n);
+    const mode = future.length ? await ask(`${r.p.name} 님 이후 일정`, `경고가 ${r.n}회가 되어 자동 배정에서 제외됩니다.\n${warnFutureText(future)}`, WARN_MODES, '', '경고 등록 안 함') : 'keep';
+    if (mode) items.push({ p: r.p, date, reason: r.reason, memo: '출근 체크에서 등록', future, mode });
+  }
+  if (!items.length) return;
+  let res = [];
+  if (!commit(`${dayLabel(date)} 경고 ${items.length}건 등록`, (st) => { const at = new Date().toISOString(); res = items.flatMap((x) => recordWarning(st, x, at)); })) return;
+  refreshOpenDay();
+  if (res.length) await tell('명단 변경 결과', `경고 ${items.length}건을 등록하고 ${uniq(res.map((x) => x.date)).length}일의 명단을 바꿨습니다.`, releaseTable(res)); else toast(`경고 ${items.length}건을 등록했습니다`, 'ok');
+}
+async function offerWarnCancel(date, people, why) {
+  if (!people.length) return;
+  const ids = people.flatMap((p) => attWarnings(p.id, date).map((w) => w.id));
+  if (!(await ask('경고도 취소할까요?', `${why} ${people.map((p) => p.name).join(', ')} 님에게 ${dayLabel(date)} 경고가 등록되어 있습니다.\n취소 기록은 이력에 남습니다.`, [{ label: `경고 ${ids.length}건 취소`, value: true, kind: 'primary' }], '', '경고 유지'))) return;
+  if (commit(`${dayLabel(date)} 경고 취소`, (st) => { const at = new Date().toISOString(); for (const w of st.warnings) if (ids.includes(w.id)) w.canceledAt = at; })) toast('경고를 취소했습니다', 'ok');
+}
 on('warn-add', async () => {
   const p = personOf(state, $('wn-p').value), date = $('wn-d').value, reason = $('wn-r').value, memo = cleanText($('wn-m').value, LIMITS.memo);
   const err = !p ? '직원을 선택하세요.' : !isDate(date) || date > today ? '경고 일자를 확인하세요. 오늘 이후 날짜는 등록할 수 없습니다.' : !REASONS.includes(reason) ? '사유를 선택하세요.' : reason === '기타' && !memo ? '기타 사유는 상세 메모를 입력하세요.' : '';
   $('wn-msg').textContent = err; if (err) return;
-  const n = warnCount(state, p.id) + 1, future = n >= WARN_LIMIT ? openDates(state, p.id, today).filter((k) => !state.days[k].exceptions.some((x) => x.id === p.id)) : [];
-  const msg = `${p.name} 님에게 '${reason}' 경고를 등록할까요? 누적 ${n}회가 됩니다.${n >= WARN_LIMIT ? '\n자동 배정 대상에서 제외됩니다.' : ''}${future.length ? `\n\n오늘 이후 ${future.length}일에 배정되어 있습니다:\n${future.map(dayLabel).join(', ')}\n처리 방법을 선택하세요.` : ''}`;
-  const mode = await ask('경고 등록 확인', msg, future.length ? [{ label: '나중에 처리', value: 'keep' }, { label: '해당 날짜만 예외 승인', value: 'except' }, { label: '명단에서 제외만', value: 'remove' }, { label: '제외 후 자동 충원', value: 'refill', kind: 'primary' }] : [{ label: '등록', value: 'keep', kind: 'primary' }]);
+  const n = warnCount(state, p.id) + 1, future = warnFuture(p, n);
+  const msg = `${p.name} 님에게 '${reason}' 경고를 등록할까요? 누적 ${n}회가 됩니다.${n >= WARN_LIMIT ? '\n자동 배정 대상에서 제외됩니다.' : ''}${future.length ? `\n\n${warnFutureText(future)}` : ''}`;
+  const mode = await ask('경고 등록 확인', msg, future.length ? WARN_MODES : [{ label: '등록', value: 'keep', kind: 'primary' }]);
   if (!mode) return;
   let res = [];
   commit(`${p.name} 경고 등록`, (st) => {
-    const at = new Date().toISOString(); st.warnings.push({ id: newId('w'), personId: p.id, date, reason, memo, createdAt: at, canceledAt: null });
-    if (mode === 'except') for (const k of future) { st.days[k].exceptions.push({ id: p.id, name: p.name, at }); st.days[k].roster.forEach((e) => { if (e.id === p.id) e.ex = true; }); }
-    if (mode === 'remove' || mode === 'refill') res = releaseFrom(st, p.id, future, mode, at);
+    res = recordWarning(st, { p, date, reason, memo, future, mode }, new Date().toISOString());
     ui.warn.pid = p.id;
   });
   if (res.length) tell('명단 변경 결과', `${p.name} 님을 ${res.length}일 명단에서 제외했습니다.`, releaseTable(res)); else toast('경고를 등록했습니다', 'ok');
